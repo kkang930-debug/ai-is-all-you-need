@@ -41,6 +41,13 @@ with sync_playwright() as p:
     # start learning
     page.goto(ROOT + "#/")
     page.click("text=학습 시작하기")
+    page.wait_for_selector(".sidebar")
+    page.goto(ROOT + "#/dashboard"); page.wait_for_selector(".hero")
+    check("first page peek still says start", page.locator(".hero .btn-primary").inner_text() == "학습 시작하기")
+    page.goto(ROOT + "#/learn/m01/concepts"); page.wait_for_selector(".sidebar")
+    page.goto(ROOT + "#/dashboard"); page.wait_for_selector(".hero")
+    check("resume offers restart", "이어하기" in page.locator(".hero .btn-primary").inner_text() and page.locator("text=처음부터 시작하기").count() == 1)
+    page.click("text=처음부터 시작하기")
     page.wait_for_selector(".learn-layout")
     check("learn layout w/ sidebar", page.locator("#sidebar").is_visible())
     check("first page is goals", "학습 목표" in page.locator(".page-title").inner_text())
@@ -281,10 +288,12 @@ with sync_playwright() as p:
     page.goto(ROOT + "#/resources/materials")
     page.click("a.tab[href='#/resources/conversation']")
     page.wait_for_selector(".talk-step")
-    steps = page.evaluate("AIYN.conversationCase.steps.length")
+    steps = page.evaluate("AIYN.conversationCase.groups.length")
     check("conversation steps match data", page.locator(".talk-step:not(.talk-process)").count() == steps, str(steps))
+    asks = page.evaluate("AIYN.conversationCase.groups.reduce((n, g) => n + g.items.length, 0)")
+    check("every question shown", page.locator(".ask").count() == asks and str(asks) + "개" in page.locator("#app").inner_text(), str(asks))
     check("conversation process shown", page.locator(".talk-process .flow > div").count() == 3)
-    check("conversation tab active", "실제 대화 사례" in page.locator(".tab.active").inner_text())
+    check("conversation tab active", "실제 질문 모음" in page.locator(".tab.active").inner_text())
     page.screenshot(path=f"{OUT}/pc-conversation.png", full_page=True)
 
     # reset all

@@ -50,12 +50,13 @@
       H.table(['구분', '대화에 올리기', 'Projects에 올리기'], [['파일 크기', '파일당 500MB', '파일당 30MB'], ['개수', '대화당 최대 20개', '제한 없음(전체 내용이 컨텍스트 윈도우에 들어가야 함)']]) +
       H.list(['문서: PDF, DOCX, CSV, TXT, HTML, XLSX 등. XLSX는 코드 실행 및 파일 생성 기능이 켜져 있어야 합니다.', '이미지: JPEG, PNG, GIF, WebP', 'PDF는 100쪽 이하면 글과 그림을 함께, 101~1000쪽은 글만 분석합니다.']) +
       H.note('warn', '아이폰 사진', 'HEIC는 공식 지원 이미지 목록에 없습니다. JPEG나 PNG로 바꿔 올리세요.') +
+      '<p>사진을 읽어도 작은 글씨, 흐린 스캔, 복잡한 표는 틀릴 수 있습니다. 숫자는 원본과 대조하세요.</p>' +
       H.code('첨부한 파일을 읽고 핵심을 5줄로 요약해 줘.\n각 줄 끝에 근거가 있는 쪽 번호를 적고, 읽기 어려운 부분은 추측하지 말고 "확인 필요"로 표시해 줘.') +
       H.source([['파일 업로드', 'https://support.claude.com/en/articles/8241126-upload-files-to-claude']]) },
     { id: 'artifacts', type: 'article', title: 'Artifacts 활용', html:
       '<p>문서, 발표 자료, 디자인, 간단한 도구를 만들면 대화 옆에 결과물이 열립니다. 내용이 충분히 길고 독립적이며 다시 쓸 만할 때 만들어집니다.</p>' +
       H.list(['대화에서 만들어 달라고 요청하고, 이어서 수정을 요청합니다.', '처음에는 비공개이며 직접 공유해야 다른 사람이 볼 수 있습니다.', '기능 설정에서 코드 실행 및 파일 생성(Cloud code execution and file creation)이 켜져 있어야 합니다.', '일부 템플릿은 요금제에 따라 쓸 수 없습니다.']) +
-      H.code('팀 점심 비용을 사람 수로 나누는 계산기를 Artifact로 만들어 줘.\n- 입력: 총금액, 사람 수\n- 결과: 1인당 금액(10원 단위 올림)과 남는 금액\n- 사람 수가 0이면 안내 문구 표시') +
+      H.code('팀 점심 비용을 사람 수로 나누는 계산기를 Artifact로 만들어 줘.\n- 입력: 총금액, 사람 수\n- 결과: 1인당 금액(10원 단위 올림)과 더 걷는 금액\n- 사람 수가 0이면 안내 문구 표시') +
       H.source([['Artifacts란?', 'https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them']]) },
     { id: 'claude-code', type: 'article', title: '[선택] Claude Code 시작하기', html:
       H.note('note', '선택 내용', '이 페이지는 건너뛰어도 됩니다. 실습은 선택 과정 MODULE 10, 11에 있습니다.') +
@@ -68,7 +69,7 @@
       '<p>설치 후 <strong>새 터미널</strong>에서 버전을 확인하고, 작업할 폴더로 이동해 실행합니다. 처음 실행하면 브라우저에서 로그인합니다.</p>' +
       H.code('claude --version\ncd 작업할폴더\nclaude') +
       '<h3>권한 모드</h3>' +
-      H.table(['모드', '묻지 않고 하는 일'], [['Manual', '작업 폴더의 파일 읽기 등. 수정과 명령은 확인을 받음'], ['Accept edits', '작업 폴더 안의 파일 수정과 이동·삭제 같은 기본 파일 명령'], ['Plan', '읽고 계획만 제안. 승인 전에는 수정하지 않음'], ['Auto', '별도 분류 모델이 위험한 작업을 막으면서 진행. 안전을 보장하지는 않음']]) +
+      H.table(['모드', '묻지 않고 하는 일'], [['Manual', '작업 폴더의 파일 읽기 등. 수정과 명령은 확인을 받음'], ['Accept edits', '작업 폴더 안의 파일 수정과 이동·<strong>삭제</strong> 같은 기본 파일 명령. 그 밖의 명령은 대부분 확인을 받음'], ['Plan', '읽고 계획만 제안. 승인 전에는 수정하지 않음'], ['Auto', '별도 분류 모델이 위험한 작업을 막으면서 진행. 안전을 보장하지는 않음']]) +
       '<p>터미널에서는 <code>Shift+Tab</code>으로 바꿉니다. 처음에는 Plan이나 Manual을 추천합니다. 확인을 모두 끄는 bypassPermissions는 격리된 환경 전용입니다.</p>' +
       H.source([['설치', 'https://code.claude.com/docs/en/setup'], ['빠른 시작', 'https://code.claude.com/docs/en/quickstart'], ['데스크톱 앱', 'https://code.claude.com/docs/en/desktop-quickstart'], ['권한 모드', 'https://code.claude.com/docs/en/permission-modes']]) },
     { id: 'cautions', type: 'article', title: '사용 시 주의사항', html:

@@ -77,18 +77,23 @@
     if (!A.storage.isPersistent()) {
       html += '<div class="notice">이 브라우저에서는 학습 기록을 저장할 수 없어 새로고침하면 진행 상황이 사라집니다. (사생활 보호 모드 등)</div>';
     }
-    var first = A.sims['next-token'];
-    html += '<section class="hero"><h1>AI Is All You Need</h1>' +
-      '<p class="intro">AI는 다음에 올 말을 확률로 골라 이어 씁니다. 이 원리를 알고 내 업무에 써 보세요.</p>' +
-      '<div class="hero-next"><p class="hero-text">' + first.start.map(function (t) { return '<span>' + esc(t.trim()) + '</span>'; }).join('') + '<b aria-label="다음에 올 말"></b></p>' +
-      '<div><ul class="hero-bars">' + first.nodes.start.map(function (c) {
-        var pct = Math.round(c.p * 100);
-        return '<li><span>' + esc(c.t.trim()) + '</span><i style="width:' + Math.round(c.p / first.nodes.start[0].p * 100) + '%"></i><span>' + pct + '%</span></li>';
-      }).join('') + '</ul><p class="hero-note">이해를 돕는 가상의 확률입니다.</p></div></div>' +
+    html += '<section class="hero"><div class="hero-in"><div>' +
+      '<p class="hero-club">우리끼리 희희낙낙 모임의 AI 공부방</p>' +
+      '<h1>AI Is All You Need</h1>' +
+      '<p class="slogan">AI를 이해하고, 업무에 써먹어 보자!</p>' +
+      '<p class="intro">AI가 처음이어도 괜찮습니다. AI가 무엇인지 알아보고, Claude를 직접 써 보고, 내 일에 적용하는 데까지 차근차근 갑니다.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="' + R.href('learn', resume.moduleId, resume.pageId) + '">' + esc(resumeLabel) + '</a>' +
-      '<a class="btn btn-secondary" href="' + R.href('learn', 'm02', 'simulator') + '">다음 말 뽑아 보기</a>' +
-      '<span class="hero-progress">필수 모듈 ' + o.done + ' / ' + o.total + ' 완료 (' + o.percent + '%)</span></div>' +
-      (s.prevVisit ? '<p class="hero-note">마지막 접속: ' + esc(fmtDate(s.prevVisit)) + '</p>' : '') + '</section>';
+      (resume.started ? '<a class="btn btn-secondary" href="' + R.href('learn', A.allModules()[0].module.id, P.firstPage(A.allModules()[0].module.id)) + '">처음부터 시작하기</a>' : '') +
+      '<a class="btn btn-secondary" href="' + R.href('courses') + '">전체 과정 보기</a></div></div>' +
+      '<div class="faces" aria-hidden="true">' + ['희', '희', '낙', '낙'].map(function (t) {
+        return '<span class="face">' + t + '<svg viewBox="0 0 60 20"><path d="M6 4 Q30 26 54 4"/></svg></span>';
+      }).join('') + '</div></div>' +
+      '<div class="hero-status"><span class="hero-progress">전체 진행률: 필수 모듈 ' + o.done + ' / ' + o.total + ' 완료 (' + o.percent + '%)</span>' + bar(o.percent) +
+      (s.prevVisit ? '<span class="hero-note">마지막 접속: ' + esc(fmtDate(s.prevVisit)) + '</span>' : '') + '</div></section>';
+
+    html += '<section class="section"><h2>이렇게 공부해요</h2><ol class="how">' +
+      [['읽기', '짧은 설명을 한 쪽씩 읽습니다.'], ['해보기', '눌러 보고 써 보며 익힙니다.'], ['퀴즈', '틀려도 해설을 보고 다시 풀면 됩니다.']]
+        .map(function (x) { return '<li><strong>' + x[0] + '</strong><span>' + x[1] + '</span></li>'; }).join('') + '</ol></section>';
 
     html += '<section class="section"><div class="section-head"><div><h2>교육 과정</h2><p>필수 과정을 순서대로 학습하는 것을 추천합니다. 선택 과정은 전체 진행률에 포함되지 않습니다.</p></div></div><div class="grid course-grid">';
     A.courses.forEach(function (c) {
@@ -453,7 +458,7 @@
   UI.refreshGlossary = function (q) { var el = $('#gloss-list'); if (el) el.innerHTML = glossaryList(q); };
 
   UI.resources = function (tab) {
-    var tabs = [['glossary', 'AI 용어 사전'], ['prompts', '프롬프트 예제'], ['links', '공식 문서 링크'], ['materials', '실습 자료'], ['conversation', '실제 대화 사례']];
+    var tabs = [['glossary', 'AI 용어 사전'], ['prompts', '프롬프트 예제'], ['links', '공식 문서 링크'], ['materials', '실습 자료'], ['conversation', '실제 질문 모음']];
     if (!tabs.some(function (t) { return t[0] === tab; })) tab = 'glossary';
     var html = '<h1 class="page-title">참고 자료</h1><p class="page-sub">학습하면서 언제든 찾아볼 수 있는 자료 모음입니다.</p><div class="section"><div class="tabs" role="tablist">' +
       tabs.map(function (t) { return '<a class="tab' + (t[0] === tab ? ' active' : '') + '" role="tab" aria-selected="' + (t[0] === tab) + '" href="' + R.href('resources', t[0]) + '">' + t[1] + '</a>'; }).join('') + '</div>';
@@ -476,12 +481,13 @@
         cc.process.map(function (p) { return '<div><strong>' + esc(p.tool) + '</strong><br>' + esc(p.work) + '</div>'; }).join('<span>→</span>') + '</div>' +
         '<ul class="check-list">' + cc.process.map(function (p) { return '<li><span><strong>' + esc(p.tool) + '</strong> · ' + esc(p.tip) + '</span></li>'; }).join('') + '</ul>' +
         '<div class="callout callout-warn" style="margin-top:16px">' + esc(cc.processNote) + '</div></section>' +
-        cc.steps.map(function (s, i) {
-          return '<section class="card talk-step"><h3>' + (i + 1) + '. ' + esc(s.title) + '</h3>' +
-            '<div class="talk talk-user"><strong>나 (원문)</strong><p>' + esc(s.user) + '</p></div>' +
-            '<div class="talk talk-claude"><strong>Claude Code (요약)</strong><p>' + esc(s.claude) + '</p></div>' +
-            '<div class="callout callout-note"><strong>배울 점</strong> · ' + esc(s.lesson) +
-            (s.better ? '<br><strong>이렇게 말하면 더 정확해요</strong> · ' + esc(s.better) : '') + '</div></section>';
+        '<div class="gist">맞춤법이 틀려도, 말투가 편해도 통합니다. 무엇을, 왜, 어디까지인지만 담으세요.</div>' +
+        cc.groups.map(function (g, i) {
+          return '<section class="card talk-step"><h3>' + (i + 1) + '. ' + esc(g.title) + '</h3><p class="muted">' + esc(g.point) + '</p>' +
+            g.items.map(function (x) {
+              return '<div class="ask"><blockquote>' + esc(x.user) + '</blockquote><p>' + esc(x.note) + '</p>' +
+                (x.better ? '<p class="ask-better"><strong>이렇게 말하면 더 정확해요</strong> ' + esc(x.better) + '</p>' : '') + '</div>';
+            }).join('') + '</section>';
         }).join('');
     } else {
       html += '<div class="grid grid-2">' + A.practiceMaterials.map(function (m, i) {

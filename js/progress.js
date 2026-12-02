@@ -110,7 +110,10 @@
   /* 이어하기 위치: 마지막 학습 위치 → 없으면 아직 안 끝낸 첫 모듈 */
   P.resume = function () {
     var s = A.storage.get();
-    if (s.current && P.pageExists(s.current.moduleId, s.current.pageId) && P.isReady(s.current.moduleId)) {
+    var home = A.allModules()[0].module.id;
+    // 첫 모듈의 첫 쪽만 열어 본 사람은 아직 시작 전으로 본다
+    var peeked = s.current && s.current.moduleId === home && s.current.pageId === P.firstPage(home) && !P.isCompleted(home);
+    if (s.current && !peeked && P.pageExists(s.current.moduleId, s.current.pageId) && P.isReady(s.current.moduleId)) {
       return { moduleId: s.current.moduleId, pageId: s.current.pageId, started: true };
     }
     var all = A.allModules();

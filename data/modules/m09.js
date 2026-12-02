@@ -2,7 +2,7 @@
 (function (A) {
   'use strict';
   var H = A.h;
-  var CALC = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>비용 나누기</title>\n<style>\nbody { font-family: sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }\nlabel { display: block; margin: 12px 0; }\ninput, button { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; }\n</style>\n</head>\n<body>\n<h1>비용 나누기</h1>\n<label>총금액(원) <input id="total" type="number" min="0" step="1"></label>\n<label>사람 수 <input id="people" type="number" min="1" step="1"></label>\n<button id="run">계산</button>\n<p id="result" aria-live="polite"></p>\n<script>\ndocument.getElementById("run").addEventListener("click", function () {\n  var t = document.getElementById("total").value;\n  var p = document.getElementById("people").value;\n  var total = Number(t), people = Number(p);\n  var out = document.getElementById("result");\n  if (t === "" || p === "" || !Number.isInteger(total) || !Number.isInteger(people) || total < 0 || people < 1) {\n    out.textContent = "금액은 0 이상, 사람 수는 1 이상의 정수로 입력하세요.";\n    return;\n  }\n  var each = Math.ceil(total / people / 10) * 10;\n  var left = each * people - total;\n  out.textContent = "1인당 " + each.toLocaleString("ko-KR") + "원, 남는 금액 " + left.toLocaleString("ko-KR") + "원";\n});\n</' + 'script>\n</body>\n</html>';
+  var CALC = '<!DOCTYPE html>\n<html lang="ko">\n<head>\n<meta charset="UTF-8">\n<meta name="viewport" content="width=device-width, initial-scale=1">\n<title>비용 나누기</title>\n<style>\nbody { font-family: sans-serif; max-width: 420px; margin: 40px auto; padding: 0 16px; }\nlabel { display: block; margin: 12px 0; }\ninput, button { width: 100%; box-sizing: border-box; padding: 12px; font-size: 16px; }\n</style>\n</head>\n<body>\n<h1>비용 나누기</h1>\n<label>총금액(원) <input id="total" type="number" min="0" step="1"></label>\n<label>사람 수 <input id="people" type="number" min="1" step="1"></label>\n<button id="run">계산</button>\n<p id="result" aria-live="polite"></p>\n<script>\ndocument.getElementById("run").addEventListener("click", function () {\n  var t = document.getElementById("total").value;\n  var p = document.getElementById("people").value;\n  var total = Number(t), people = Number(p);\n  var out = document.getElementById("result");\n  if (t === "" || p === "" || !Number.isInteger(total) || !Number.isInteger(people) || total < 0 || people < 1) {\n    out.textContent = "금액은 0 이상, 사람 수는 1 이상의 정수로 입력하세요.";\n    return;\n  }\n  var each = Math.ceil(total / people / 10) * 10;\n  var left = each * people - total;\n  out.textContent = "1인당 " + each.toLocaleString("ko-KR") + "원, 더 걷는 금액 " + left.toLocaleString("ko-KR") + "원";\n});\n</' + 'script>\n</body>\n</html>';
 
   A.contents.m09 = { draft: false, pages: [
     { id: 'goals', type: 'goals', title: '학습 목표', items: [
@@ -17,10 +17,10 @@
       { term: '예외 상황', desc: '빈칸, 0, 아주 큰 수처럼 일반적이지 않은 입력입니다.' }
     ] },
     { id: 'plan', type: 'article', title: '만들기 전에 정하기', html:
-      H.table(['질문', '비용 나누기 예시'], [['누가 쓰나?', '점심 비용을 나누는 팀원'], ['무엇을 입력하나?', '총금액, 사람 수'], ['무엇이 나오나?', '1인당 금액, 남는 금액'], ['예외는?', '빈칸, 0명, 음수, 소수'], ['저장하나?', '저장하지 않음']]) +
+      H.table(['질문', '비용 나누기 예시'], [['누가 쓰나?', '점심 비용을 나누는 팀원'], ['무엇을 입력하나?', '총금액, 사람 수'], ['무엇이 나오나?', '1인당 금액, 더 걷는 금액'], ['예외는?', '빈칸, 0명, 음수, 소수'], ['저장하나?', '저장하지 않음']]) +
       H.code('간단한 업무 도구를 만들고 싶어. 코드를 쓰기 전에 사용자, 입력, 결과, 예외 상황을 확인하는 질문을 최대 5개 해 줘.') },
     { id: 'html', type: 'article', title: '업무용 계산기 만들기', html:
-      H.code('점심 비용 나누기 도구를 HTML 파일 하나로 만들어 줘.\n- 입력: 총금액, 사람 수\n- 1인당 금액은 10원 단위로 올림하고 남는 금액 표시\n- 빈칸, 0명, 음수, 소수는 안내 문구 표시\n- 외부 라이브러리와 서버 사용 금지, 데이터 저장 금지\n- 휴대전화에서도 쓰기 쉽게') +
+      H.code('점심 비용 나누기 도구를 HTML 파일 하나로 만들어 줘.\n- 입력: 총금액, 사람 수\n- 1인당 금액은 10원 단위로 올림하고 더 걷는 금액 표시\n- 빈칸, 0명, 음수, 소수는 안내 문구 표시\n- 외부 라이브러리와 서버 사용 금지, 데이터 저장 금지\n- 휴대전화에서도 쓰기 쉽게') +
       '<h3>완성 예시</h3><p>메모장에 붙여 넣고 <code>calculator.html</code>로 저장한 뒤 브라우저로 여세요. 저장할 때 인코딩은 UTF-8로 합니다.</p>' + H.code(CALC) },
     { id: 'chart', type: 'article', title: '데이터 시각화', html:
       H.table(['보여 줄 것', '어울리는 그래프'], [['항목별 크기 비교', '막대그래프'], ['시간에 따른 변화', '선그래프'], ['정확한 값', '표']]) +
@@ -36,7 +36,7 @@
       H.code('다음 문제만 고쳐 줘.\n- 한 일: [순서]\n- 기대한 결과: [내용]\n- 실제 결과: [내용과 오류 메시지]\n먼저 원인을 설명하고, 바꾼 부분과 다시 시험할 방법을 알려 줘.') +
       '<p>잘 동작하는 버전은 복사해 둔 뒤 다음 수정을 시작합니다.</p>' },
     { id: 'verify', type: 'article', title: '결과물 검증', html:
-      H.table(['시험 입력', '기대 결과'], [['30,000원, 3명', '1인당 10,000원, 남는 금액 0원'], ['10,000원, 3명', '1인당 3,340원, 남는 금액 20원'], ['10,000원, 0명', '안내 문구'], ['빈칸', '안내 문구'], ['-1,000원, 2명', '안내 문구']]) +
+      H.table(['시험 입력', '기대 결과'], [['30,000원, 3명', '1인당 10,000원, 더 걷는 금액 0원'], ['10,000원, 3명', '1인당 3,340원, 더 걷는 금액 20원'], ['10,000원, 0명', '안내 문구'], ['빈칸', '안내 문구'], ['-1,000원, 2명', '안내 문구']]) +
       '<h3>공유 전 체크</h3>' +
       H.list(['모든 버튼을 눌렀나요?', '휴대전화 크기에서도 보이나요?', '개발자 도구의 콘솔에 오류가 없나요?', '개인정보, 비밀번호, 내부 주소가 코드에 없나요?', '외부 사이트로 데이터를 보내지 않나요?', '다른 사람이 설명 없이 써 봤나요?']) },
     { id: 'cases', type: 'cases', title: '실제 사례', groups: [ { title: '작은 결과물부터', items: [
