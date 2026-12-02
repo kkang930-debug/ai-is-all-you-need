@@ -1,0 +1,48 @@
+/* responsive.css — PC(기본) → 태블릿 → 모바일 */
+
+@media (max-width: 960px) {
+  .grid-3 { grid-template-columns: 1fr; }
+  .hero { grid-template-columns: 1fr; padding: var(--sp-6) var(--sp-5); }
+  .hero h1 { font-size: 2.1rem; }
+  .hero-side { order: -1; text-align: left; display: flex; align-items: center; gap: var(--sp-4); }
+  .hero-side .caption { margin-top: 0; }
+  .ring { width: 104px; height: 104px; }
+  .ring::before { inset: 10px; }
+  .ring span { font-size: 1.35rem; }
+  .header-progress { display: none; }
+
+  /* 학습 화면: 사이드바 → 접이식 메뉴 */
+  .learn-layout { grid-template-columns: 1fr; gap: var(--sp-4); padding: var(--sp-4); }
+  .sidebar-toggle {
+    display: flex; align-items: center; justify-content: space-between; width: 100%;
+    min-height: 48px; padding: 0 var(--sp-4);
+    background: var(--surface); border: 1px solid var(--border-strong); border-radius: var(--radius);
+    font-weight: 700;
+  }
+  .sidebar { display: none; position: static; max-height: 60vh; margin-top: var(--sp-2); }
+  .sidebar.open { display: block; }
+}
+
+@media (max-width: 640px) {
+  :root { --fs-2xl: 1.6rem; --fs-xl: 1.3rem; }
+  .header-inner { padding: 0 var(--sp-3); gap: var(--sp-2); }
+  .brand span.brand-text { display: none; }
+  .main-nav { gap: 0; }
+  .nav-link { padding: 0.4rem 0.55rem; font-size: var(--fs-xs); }
+  .container { padding: var(--sp-5) var(--sp-4) var(--sp-6); }
+  .grid-2 { grid-template-columns: 1fr; }
+  .hero h1 { font-size: 1.8rem; }
+  .card { padding: var(--sp-4); }
+  .compare { grid-template-columns: 1fr; }
+  .flow { flex-direction: column; }
+  .flow > div { flex: none; }
+  .flow > span { transform: rotate(90deg); }
+  .classify-row { grid-template-columns: 1fr; }
+  .practice { padding: var(--sp-4); }
+  .q-card { padding: var(--sp-4); }
+  .learn-nav { grid-template-columns: 1fr 1fr; }
+  .learn-nav .complete { grid-column: 1 / -1; order: -1; }
+  .learn-nav .btn { width: 100%; }
+  .module-item .btn { width: 100%; }
+  .section-head { align-items: start; }
+}

@@ -1,0 +1,66 @@
+/* variables.css — 디자인 토큰 (색상·타이포·간격·그림자) */
+:root {
+  /* Brand: 따뜻한 오렌지 계열 */
+  --accent: #d97757;
+  --accent-strong: #c4623f;
+  --accent-ink: #a84b2a;      /* 크림 배경 위 텍스트용 (대비 확보) */
+  --accent-soft: #fbe9e1;
+  --accent-softer: #fdf3ee;
+
+  /* Surface */
+  --bg: #faf6ef;              /* 크림 */
+  --surface: #ffffff;
+  --surface-2: #f5efe5;
+  --border: #e8e0d4;
+  --border-strong: #d6cab9;
+
+  /* Text */
+  --text: #2b2622;
+  --text-muted: #6b635b;
+  --text-faint: #968c80;
+
+  /* Semantic */
+  --success: #3e7b52;
+  --success-soft: #e6f2ea;
+  --danger: #b3402e;
+  --danger-soft: #fbe8e4;
+  --info: #35618f;
+  --info-soft: #e7eff8;
+  --warn: #9a6a12;
+  --warn-soft: #fbf1db;
+
+  /* Code */
+  --code-bg: #26221f;
+  --code-text: #f3ebe0;
+  --code-accent: #f0a98c;
+
+  /* Type */
+  --font-sans: 'Pretendard', -apple-system, BlinkMacSystemFont, 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', 'Segoe UI', sans-serif;
+  --font-mono: ui-monospace, 'D2Coding', 'Cascadia Code', Consolas, Menlo, monospace;
+  --fs-xs: 0.8rem;
+  --fs-sm: 0.9rem;
+  --fs-md: 1rem;
+  --fs-lg: 1.125rem;
+  --fs-xl: 1.5rem;
+  --fs-2xl: 2rem;
+  --fs-3xl: 2.6rem;
+  --lh: 1.75;
+
+  /* Space & shape */
+  --sp-1: 0.25rem;
+  --sp-2: 0.5rem;
+  --sp-3: 0.75rem;
+  --sp-4: 1rem;
+  --sp-5: 1.5rem;
+  --sp-6: 2rem;
+  --sp-7: 3rem;
+  --radius-sm: 8px;
+  --radius: 14px;
+  --radius-lg: 20px;
+  --shadow-sm: 0 1px 2px rgba(60, 40, 20, 0.06);
+  --shadow: 0 4px 16px rgba(60, 40, 20, 0.08);
+
+  --header-h: 64px;
+  --sidebar-w: 300px;
+  --content-max: 820px;
+}

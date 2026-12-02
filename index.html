@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#d97757">
+  <title>AI Is All You Need</title>
+  <meta name="description" content="AI를 이해하고, 업무에 써먹어 보자! AI 입문자를 위한 인터랙티브 교육">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='9' fill='%23d97757'/%3E%3Ctext x='16' y='22' font-size='18' font-weight='800' text-anchor='middle' fill='white' font-family='sans-serif'%3EA%3C/text%3E%3C/svg%3E">
+
+  <link rel="stylesheet" href="css/reset.css">
+  <link rel="stylesheet" href="css/variables.css">
+  <link rel="stylesheet" href="css/layout.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+  <header class="site-header">
+    <div class="header-inner">
+      <a class="brand" href="#/" aria-label="AI Is All You Need 홈">
+        <span class="brand-mark">A</span><span class="brand-text">AI Is All You Need</span>
+      </a>
+      <div class="header-progress" id="header-progress" aria-live="polite"></div>
+      <nav class="main-nav" aria-label="주 메뉴">
+        <a class="nav-link" data-nav="dashboard" href="#/">대시보드</a>
+        <a class="nav-link" data-nav="courses" href="#/courses">교육과정</a>
+        <a class="nav-link" data-nav="results" href="#/results">학습결과</a>
+        <a class="nav-link" data-nav="resources" href="#/resources/glossary">참고자료</a>
+      </nav>
+    </div>
+  </header>
+
+  <div id="app"></div>
+
+  <noscript><div class="container"><div class="notice">이 교육 사이트는 JavaScript가 필요합니다. 브라우저에서 JavaScript를 켜 주세요.</div></div></noscript>
+  <footer class="footer">AI Is All You Need · 학습 기록은 이 브라우저(LocalStorage)에만 저장됩니다.</footer>
+
+  <!-- 데이터 (콘텐츠) -->
+  <script src="data/courses.js"></script>
+  <script src="data/contents.js"></script>
+  <script src="data/quizzes.js"></script>
+  <script src="data/practices.js"></script>
+  <script src="data/glossary.js"></script>
+  <script src="data/receipts.js"></script>
+  <script src="data/modules/_helpers.js"></script>
+  <script src="data/modules/m02.js"></script>
+  <script src="data/modules/m03.js"></script>
+  <script src="data/modules/m04.js"></script>
+  <script src="data/modules/m05.js"></script>
+  <script src="data/modules/m06.js"></script>
+  <script src="data/modules/m07.js"></script>
+  <script src="data/modules/m08.js"></script>
+  <script src="data/modules/m09.js"></script>
+  <script src="data/modules/m10.js"></script>
+  <script src="data/modules/m11.js"></script>
+  <script src="data/modules/m12.js"></script>
+  <!-- 로직 -->
+  <script src="js/storage.js"></script>
+  <script src="js/progress.js"></script>
+  <script src="js/router.js"></script>
+  <script src="js/quiz.js"></script>
+  <script src="js/practice.js"></script>
+  <script src="js/ui.js"></script>
+  <script src="js/app.js"></script>
+</body>
+</html>
