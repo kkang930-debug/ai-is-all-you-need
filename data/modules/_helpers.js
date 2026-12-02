@@ -9,6 +9,8 @@
     code: function (text) {
       return '<div class="copy-box"><pre class="code-block">' + esc(text) + '</pre><button class="btn btn-secondary btn-sm" data-action="copy-block">복사</button></div>';
     },
+    /* 긴 코드를 접어 두는 상자 */
+    fold: function (title, html) { return '<details class="fold"><summary>' + title + '</summary>' + html + '</details>'; },
     note: function (kind, title, html) { return '<div class="callout callout-' + kind + '"><strong>' + title + '</strong> · ' + html + '</div>'; },
     list: function (items) { return '<ul>' + items.map(function (x) { return '<li>' + x + '</li>'; }).join('') + '</ul>'; },
     table: function (head, rows) {

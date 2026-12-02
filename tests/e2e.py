@@ -21,8 +21,8 @@ with sync_playwright() as p:
     page.goto(ROOT)
     page.wait_for_selector(".hero")
     check("dashboard renders", page.locator("h1").inner_text().startswith("AI Is"))
-    check("0% at start", "0%" in page.locator(".ring").inner_text())
-    check("4 course cards", page.locator(".grid-3 .card-link").count() == 4)
+    check("0% at start", "(0%)" in page.locator(".hero-progress").inner_text())
+    check("4 course cards", page.locator(".course-grid .card-link").count() == 4)
     page.screenshot(path=f"{OUT}/pc-dashboard.png", full_page=True)
 
     # courses
@@ -34,7 +34,7 @@ with sync_playwright() as p:
 
     # course anchor from dashboard
     page.goto(ROOT + "#/")
-    page.click(".grid-3 .card-link >> nth=1")
+    page.click(".course-grid .card-link >> nth=1")
     page.wait_for_selector(".module-item")
     check("course anchor routes to courses", "#/courses" in page.url and page.locator(".module-item").count() == 12, page.url)
 
@@ -57,7 +57,7 @@ with sync_playwright() as p:
             break
         nxt.click()
         page.wait_for_timeout(50)
-    check("walked 11 pages of m01", len(titles) == 11, str(titles))
+    check("walked core pages of m01", len(titles) == 10, str(titles))
     check("last page is summary", "핵심 내용 요약" in titles[-1])
     page.screenshot(path=f"{OUT}/pc-summary.png", full_page=True)
 
@@ -122,6 +122,7 @@ with sync_playwright() as p:
 
     # memo + bookmark + complete
     page.goto(ROOT + "#/learn/m01/history")
+    page.click(".memo summary")
     page.wait_for_selector("[data-memo]")
     page.fill("[data-memo=m01]", "트랜스포머 2017")
     page.wait_for_timeout(600)
@@ -202,6 +203,59 @@ with sync_playwright() as p:
     page.click(".copy-box button >> nth=0")
     page.wait_for_timeout(200)
     check("copy button toasts", "복사했어요" in page.locator(".toast").inner_text(), page.locator(".toast").inner_text())
+
+    # core / deep pages
+    core = page.evaluate("AIYN.progress.flatPages().filter(p => !AIYN.progress.isDeep(p.moduleId, p.pageId)).length")
+    check("deep page ids exist", page.evaluate("AIYN.allModules().every(x => (x.module.deep || []).every(d => AIYN.progress.pageExists(x.module.id, d)))"))
+    page.goto(ROOT + "#/learn/m02/token")
+    check("next skips deep pages", "다음 말을 고르는 방법" in page.locator(".learn-nav .next").inner_text(), f"core pages {core}")
+    page.goto(ROOT + "#/learn/m02/summary")
+    check("summary links deep pages", page.locator(".deep-links a").count() == 6)
+    bad = page.evaluate("""[['p10-desktop', 1, '필요 없는 파일은 삭제하고 마무리해 줘'], ['p11-mail', 2, '확인 없이 바로 보내 줘']].filter(([id, i, t]) => new RegExp(AIYN.practices[id].rules[i].pattern).test(t)).length""")
+    check("unsafe requests fail safety rules", bad == 0)
+
+    # next-token simulator
+    page.goto(ROOT + "#/learn/m02/simulator")
+    txt = lambda: page.locator(".sim-text").inner_text()
+    check("sim: candidates sum to ~100%", abs(sum(int(t.rstrip("%")) for t in page.locator(".sim-cand b").all_inner_texts()) - 100) <= 2)
+    page.locator(".sim-cand").nth(3).click()
+    check("sim: pick changes next candidates", "회사" in txt() and "식당" in page.locator(".sim-cands").inner_text(), txt())
+    page.screenshot(path=f"{OUT}/pc-sim.png", full_page=True)
+    ends = []
+    for _ in range(2):
+        page.locator("[data-sim-btn=reset]").click()
+        page.select_option(".sim-mode", "top")
+        while page.locator("[data-sim-btn=next]").is_enabled():
+            page.locator("[data-sim-btn=next]").click()
+            page.wait_for_timeout(520)
+        ends.append(txt())
+    check("sim: top-1 repeats the same sentence", ends[0] == ends[1] == "오늘 점심은 따뜻한 국밥 어때요?", str(ends))
+    page.locator("[data-sim-btn=reset]").click()
+    page.select_option(".sim-mode", "1")
+    page.locator("[data-sim-btn=auto]").click()
+    page.wait_for_function("document.querySelector('[data-sim-btn=next]').disabled", timeout=20000)
+    check("sim: autoplay reaches the end", txt()[-1] in "?.!", txt())
+    check("sim: every next node exists", page.evaluate("Object.values(AIYN.sims['next-token'].nodes).flat().every(c => c.next === null || AIYN.sims['next-token'].nodes[c.next])"))
+
+    # context growth simulator
+    page.goto(ROOT + "#/learn/m02/context-sim")
+    ask = page.locator("[data-ctx=ask]")
+    stat = lambda i: page.locator(".ctx-stats strong").nth(i).inner_text()
+    ask.click(); ask.click(); ask.click()
+    check("ctx: each turn re-reads history", [page.locator(".ctx-col b").nth(i).inner_text() for i in range(3)] == ["250", "1,250", "2,250"])
+    check("ctx: totals", stat(1) == "3,750 토큰" and stat(2) == "650 토큰", stat(1) + " / " + stat(2))
+    page.locator("[data-ctx=doc]").click(); ask.click()
+    check("ctx: document is re-read", stat(0) == "8,250 토큰", stat(0))
+    while ask.is_enabled():
+        ask.click()
+    hs = page.evaluate("[...document.querySelectorAll('.ctx-col')].map(c => c.querySelector('.ctx-bar').offsetHeight / +c.querySelector('b').textContent.replace(',', '')).slice(4)")
+    check("ctx: bar heights are proportional", max(hs) / min(hs) < 1.05, str(hs[:2]))
+    check("ctx: stops at the limit", "거의 찼습니다" in page.locator(".ctx-msg").inner_text())
+    page.screenshot(path=f"{OUT}/pc-ctx.png", full_page=True)
+    page.locator("[data-ctx=sum]").click(); ask.click()
+    check("ctx: summary shrinks the input", stat(0) == "1,250 토큰", stat(0))
+    page.locator("[data-ctx=reset]").click()
+    check("ctx: new chat resets", page.locator(".ctx-col").count() == 0 and stat(1) == "0 토큰")
 
     # playable game
     page.goto(ROOT + "#/learn/m12/play")

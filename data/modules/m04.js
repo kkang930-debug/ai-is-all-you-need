@@ -33,11 +33,12 @@
       H.list(['처음에는 기본 모델로 시작합니다.', '결과가 아쉬우면 먼저 요청을 더 구체적으로 고칩니다.', '그래도 부족하면 같은 요청을 다른 모델로 시험해 비교합니다.']) +
       H.source([['Claude 시작하기', 'https://support.claude.com/en/articles/8114491-get-started-with-claude']]) },
     { id: 'manage', type: 'article', title: '대화 관리와 개인정보 설정', html:
-      H.list(['<strong>주제마다 새 대화</strong>를 시작하면 앞 내용이 섞이지 않습니다.', '대화 <strong>이름을 바꿔</strong> 두면 나중에 찾기 쉽습니다.', '개인 요금제에서 <strong>삭제</strong>한 대화는 기록에서 바로 사라지고, 백엔드 시스템에서는 30일 안에 삭제됩니다.']) +
+      H.list(['<strong>주제마다 새 대화</strong>를 시작하면 앞 내용이 덜 섞입니다. 개인 요금제는 메모리가 기본으로 켜져 있어 이전 대화에서 정리된 정보가 쓰일 수 있습니다. 설정의 Your Claude(이전 화면은 Memory)에서 확인하세요.', '대화 <strong>이름을 바꿔</strong> 두면 나중에 찾기 쉽습니다.', '개인 요금제에서 <strong>삭제</strong>한 대화는 기록에서 바로 사라지고, 백엔드 시스템에서는 30일 안에 삭제됩니다. 예외도 있습니다.']) +
+      H.fold('삭제해도 더 오래 보관될 수 있는 경우', H.list(['모델 개선을 허용한 대화: 비식별 형태로 최대 5년', '정책 위반으로 표시된 대화: 최대 2년', '좋아요·싫어요 등 의견과 함께 보낸 데이터: 5년', '법에서 요구하는 경우 등']) ) +
       '<h3>시크릿 대화</h3><p>모든 요금제에서 쓸 수 있습니다. 대화 기록과 메모리에 저장되지 않고 모델 학습에도 쓰이지 않습니다. 하지만 <strong>완전히 사라지는 것은 아닙니다.</strong> 기본 30일 동안 보관되며, Team·Enterprise에서는 조직의 데이터 내보내기에 포함될 수 있습니다. 닫으면 다시 열 수 없습니다.</p>' +
       '<h3>학습에 쓰이나요?</h3><p>개인 요금제에서 모델 개선 설정을 허용하면 대화가 학습에 쓰일 수 있습니다. 안전 검토 대상이 되거나 별도로 동의한 경우에도 쓰일 수 있고, 답변에 남긴 평가(좋아요·싫어요)도 학습에 쓰일 수 있습니다. 설정은 <strong>개인정보 설정</strong>에서 확인하세요. 회사용 요금제는 정책이 따로 있습니다.</p>' +
       H.note('danger', '회사 자료', '설정과 관계없이 회사 자료를 입력해도 되는지 사내 정책을 먼저 확인하세요.') +
-      H.source([['대화 삭제·이름 변경', 'https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation'], ['시크릿 대화', 'https://support.claude.com/en/articles/12260368-use-incognito-chats'], ['학습 사용 여부', 'https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training']]) },
+      H.source([['대화 삭제·이름 변경', 'https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation'], ['보관 기간', 'https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data'], ['메모리', 'https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context'], ['시크릿 대화', 'https://support.claude.com/en/articles/12260368-use-incognito-chats'], ['학습 사용 여부', 'https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training']]) },
     { id: 'projects', type: 'article', title: 'Projects 활용', html:
       '<p>' + H.ANALOGY + ' Projects는 업무별 서류철과 비슷합니다. 참고 자료와 작업 규칙을 넣어 두고 그 안에서 대화합니다.</p>' +
       H.list(['<strong>파일</strong>: 자주 참고하는 문서를 올려 둡니다.', '<strong>지침</strong>: 말투, 역할, 형식을 정해 둡니다.', '무료 계정도 쓸 수 있고 <strong>최대 5개</strong>까지 만들 수 있습니다.']) +
@@ -101,7 +102,7 @@
     { q: '같은 문서 묶음과 작업 지침을 여러 대화에서 계속 쓰려면 무엇이 어울릴까요?', options: ['시크릿 대화', '답변 복사', 'Projects', '모델 변경'], answer: 2, explain: 'Projects에는 파일과 지침을 함께 모아 둘 수 있습니다. 시크릿 대화는 프로젝트 안에서 쓸 수 없습니다.' },
     { q: '시크릿 대화에 대한 설명으로 옳은 것은?', options: ['기본 30일 동안 보관된다', '닫은 뒤에도 다시 열 수 있다', '무료 요금제에서는 쓸 수 없다', '회사 기밀을 넣어도 항상 안전하다'], answer: 0, explain: '대화 기록에는 남지 않지만 기본 30일 동안 보관됩니다. 닫으면 다시 열 수 없고, 사내 정책도 지켜야 합니다.' },
     { q: '120쪽짜리 PDF를 대화에 올렸습니다. 공식 문서 기준으로 옳은 것은?', options: ['올릴 수 없다', '글과 그림을 모두 분석한다', '그림만 분석한다', '글만 분석한다'], answer: 3, explain: '100쪽 이하는 글과 그림을, 101~1000쪽은 글만 분석합니다.' },
-    { q: 'Claude Code를 처음 쓸 때 가장 안전한 시작 방법은?', options: ['모든 확인을 끄고 시작한다', '중요한 폴더 전체를 맡긴다', 'Plan 모드로 계획을 먼저 확인한다', '결과를 보지 않고 다음 작업을 맡긴다'], answer: 2, explain: 'Plan 모드는 승인 전에 파일을 수정하지 않고 계획을 제안하므로 방향을 먼저 확인할 수 있습니다.' }
+    { q: '앞 주제와 관계없는 일을 시작하려고 합니다. 알맞은 방법은?', options: ['긴 대화에 계속 이어 쓴다', '모든 파일을 다시 올린다', '새 대화를 시작하고 필요한 조건만 적는다', '답변을 전부 복사해 붙인다'], answer: 2, explain: '새 대화는 앞의 내용이 덜 섞이고 매번 읽는 양도 줄어듭니다.' }
   ];
 
   A.practices['p04-feature'] = {

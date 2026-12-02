@@ -2,8 +2,6 @@
 
 @media (max-width: 960px) {
   .grid-3 { grid-template-columns: 1fr; }
-  .hero { grid-template-columns: 1fr; padding: var(--sp-6) var(--sp-5); }
-  .hero h1 { font-size: 2.1rem; }
   .hero-side { order: -1; text-align: left; display: flex; align-items: center; gap: var(--sp-4); }
   .hero-side .caption { margin-top: 0; }
   .ring { width: 104px; height: 104px; }
@@ -31,7 +29,6 @@
   .nav-link { padding: 0.4rem 0.55rem; font-size: var(--fs-xs); }
   .container { padding: var(--sp-5) var(--sp-4) var(--sp-6); }
   .grid-2 { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 1.8rem; }
   .card { padding: var(--sp-4); }
   .compare { grid-template-columns: 1fr; }
   .flow { flex-direction: column; }

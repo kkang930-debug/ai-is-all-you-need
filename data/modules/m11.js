@@ -30,6 +30,7 @@
       H.source([CHROME]) },
     { id: 'mail', type: 'article', title: '예제 1. 메일 작성과 발송', html:
       '<p>메일은 보내면 되돌리기 어렵습니다. <strong>초안까지만 자동으로</strong> 하고 발송은 사람이 확인하는 방식으로 시작하세요. 첫 연습의 받는 사람은 <strong>나 자신</strong>입니다.</p>' +
+      H.note('danger', '화면도 전달됩니다', 'Claude는 브라우저 화면을 캡처해 봅니다. 메일을 열지 않아도 목록의 이름과 제목이 전달될 수 있습니다. 회사 메일함 대신 연습용 메일 계정과 별도 브라우저 프로필을 쓰세요.') +
       '<h3>1단계. 초안만 저장</h3>' +
       H.code('브라우저에 로그인된 내 메일 사이트를 열어 초안을 작성해 줘. 보내기 버튼은 누르지 마.\n- 받는 사람: [내 메일 주소]\n- 제목: [연습] 주간 회의 안내\n- 내용: 금요일 오전 10시, 회의실 A, 준비물은 주간 업무 요약\n- 톤: 정중하고 간결하게 5문장 이내\n- 다른 메일은 열거나 읽지 마') +
       '<h3>2단계. 발송 전 점검</h3>' +
@@ -50,7 +51,7 @@
       '<h3>방법 1. 브라우저로 한 페이지 모으기</h3>' +
       H.code('https://books.toscrape.com 첫 페이지만 열어서 책 제목, 가격, 재고 여부를 표로 정리해 줘.\n- 다른 페이지로 이동하지 마\n- 화면에 없는 값은 빈칸으로 두기\n- books.csv로 저장하고 행 수를 알려 줘') +
       '<h3>방법 2. Python 코드로 모으기</h3><p>여러 페이지를 같은 규칙으로 모을 때는 코드가 어울립니다. 아래 코드는 추가 설치 없이 Python 기본 기능만 씁니다.</p>' +
-      H.code('import csv, time, urllib.request\nfrom html.parser import HTMLParser\n\nclass Books(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.rows, self.in_price = [], False\n\n    def handle_starttag(self, tag, attrs):\n        a = dict(attrs)\n        if tag == "a" and "title" in a:\n            self.rows.append([a["title"], ""])\n        if tag == "p" and a.get("class") == "price_color":\n            self.in_price = True\n\n    def handle_data(self, data):\n        if self.in_price and self.rows:\n            self.rows[-1][1] = data.strip()\n            self.in_price = False\n\nrows = []\nfor page in range(1, 4):  # 3페이지만\n    url = f"https://books.toscrape.com/catalogue/page-{page}.html"\n    with urllib.request.urlopen(url, timeout=10) as res:\n        parser = Books()\n        parser.feed(res.read().decode("utf-8"))\n        rows += parser.rows\n    time.sleep(2)  # 요청 사이에 쉬기\n\nwith open("books.csv", "w", newline="", encoding="utf-8-sig") as f:\n    writer = csv.writer(f)\n    writer.writerow(["제목", "가격"])\n    writer.writerows(rows)\nprint(len(rows), "건 저장")') +
+      H.fold('Python 코드 펼치기', H.code('import csv, time, urllib.request\nfrom html.parser import HTMLParser\n\nclass Books(HTMLParser):\n    def __init__(self):\n        super().__init__()\n        self.rows, self.in_price = [], False\n\n    def handle_starttag(self, tag, attrs):\n        a = dict(attrs)\n        if tag == "a" and "title" in a:\n            self.rows.append([a["title"], ""])\n        if tag == "p" and a.get("class") == "price_color":\n            self.in_price = True\n\n    def handle_data(self, data):\n        if self.in_price and self.rows:\n            self.rows[-1][1] = data.strip()\n            self.in_price = False\n\nrows = []\nfor page in range(1, 4):  # 3페이지만\n    url = f"https://books.toscrape.com/catalogue/page-{page}.html"\n    with urllib.request.urlopen(url, timeout=10) as res:\n        parser = Books()\n        parser.feed(res.read().decode("utf-8"))\n        rows += parser.rows\n    time.sleep(2)  # 요청 사이에 쉬기\n\nwith open("books.csv", "w", newline="", encoding="utf-8-sig") as f:\n    writer = csv.writer(f)\n    writer.writerow(["제목", "가격"])\n    writer.writerows(rows)\nprint(len(rows), "건 저장")')) +
       '<h3>코드를 맡길 때의 요청</h3>' +
       H.code('[수집이 허용된 사이트 주소]에서 공지 제목, 날짜, 링크를 모으는 Python 코드를 만들어 줘.\n- 먼저 robots.txt를 확인하고 결과를 알려 줘\n- 처음에는 1페이지만, 요청 사이 2초 이상 쉬기\n- 오류가 나거나 차단되면 우회하지 말고 멈추기\n- 수집한 주소와 수집 시각도 CSV에 저장') +
       '<h3>결과 검증</h3>' +
@@ -117,7 +118,7 @@
     rules: [
       { label: '받는 사람을 정했나요?', pattern: '받는 사람|수신|나에게|내 메일', hint: '받는 사람을 분명히 적으세요.' },
       { label: '내용이나 목적을 적었나요?', pattern: '안내|요청|공유|제목|내용|본문', hint: '무엇에 관한 메일인지 적으세요.' },
-      { label: '발송 전 확인을 요구했나요?', pattern: '보내지 마|보내지 말|발송하지|초안|승인|확인', hint: '승인 전에는 보내지 말라고 적으세요.' }
+      { label: '발송 전 확인을 요구했나요?', pattern: '(보내지|발송하지|누르지) ?(는 ?)?(마|말|않)', hint: '승인 전에는 보내지 말라고 적으세요.' }
     ],
     modelAnswer: '내 메일 사이트에서 초안만 작성해 줘. 받는 사람은 [내 메일 주소], 제목은 "[연습] 회의 안내", 내용은 금요일 오전 10시 회의실 A 회의 안내야. 받는 사람과 본문을 표로 보여 주고, 내가 승인하기 전에는 발송하지 마.',
     note: 'AI 채점이 아니라 키워드 포함 여부만 확인하는 간이 점검입니다.'

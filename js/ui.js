@@ -77,25 +77,25 @@
     if (!A.storage.isPersistent()) {
       html += '<div class="notice">이 브라우저에서는 학습 기록을 저장할 수 없어 새로고침하면 진행 상황이 사라집니다. (사생활 보호 모드 등)</div>';
     }
-    html += '<section class="hero">' +
-      '<div><div class="course-no">AI 입문자를 위한 인터랙티브 교육</div>' +
-      '<h1>AI Is <em>All</em> You Need</h1>' +
-      '<p class="slogan">AI를 이해하고, 업무에 써먹어 보자!</p>' +
-      '<p class="intro">AI의 기본 원리를 이해하고, Claude를 직접 사용해 보고, 내 업무에 적용하는 과정을 필수 3개 과정 · 9개 모듈과 선택 과정으로 배웁니다. 읽고, 실습하고, 퀴즈로 확인하세요.</p>' +
+    var first = A.sims['next-token'];
+    html += '<section class="hero"><h1>AI Is All You Need</h1>' +
+      '<p class="intro">AI는 다음에 올 말을 확률로 골라 이어 씁니다. 이 원리를 알고 내 업무에 써 보세요.</p>' +
+      '<div class="hero-next"><p class="hero-text">' + first.start.map(function (t) { return '<span>' + esc(t.trim()) + '</span>'; }).join('') + '<b aria-label="다음에 올 말"></b></p>' +
+      '<div><ul class="hero-bars">' + first.nodes.start.map(function (c) {
+        var pct = Math.round(c.p * 100);
+        return '<li><span>' + esc(c.t.trim()) + '</span><i style="width:' + Math.round(c.p / first.nodes.start[0].p * 100) + '%"></i><span>' + pct + '%</span></li>';
+      }).join('') + '</ul><p class="hero-note">이해를 돕는 가상의 확률입니다.</p></div></div>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="' + R.href('learn', resume.moduleId, resume.pageId) + '">' + esc(resumeLabel) + '</a>' +
-      '<a class="btn btn-secondary" href="' + R.href('courses') + '">전체 과정 보기</a></div>' +
-      (s.prevVisit ? '<p class="muted" style="margin-top:12px;font-size:.8rem;color:var(--text-faint)">마지막 접속: ' + esc(fmtDate(s.prevVisit)) + '</p>' : '') +
-      '</div>' +
-      '<div class="hero-side"><div class="ring" style="--pct:' + o.percent + '"><span>' + o.percent + '%</span></div>' +
-      '<div class="caption">전체 진행률<br>' + o.done + ' / ' + o.total + ' 모듈 완료</div></div>' +
-      '</section>';
+      '<a class="btn btn-secondary" href="' + R.href('learn', 'm02', 'simulator') + '">다음 말 뽑아 보기</a>' +
+      '<span class="hero-progress">필수 모듈 ' + o.done + ' / ' + o.total + ' 완료 (' + o.percent + '%)</span></div>' +
+      (s.prevVisit ? '<p class="hero-note">마지막 접속: ' + esc(fmtDate(s.prevVisit)) + '</p>' : '') + '</section>';
 
-    html += '<section class="section"><div class="section-head"><div><h2>교육 과정</h2><p>필수 과정을 순서대로 학습하는 것을 추천합니다. 선택 과정은 전체 진행률에 포함되지 않습니다.</p></div></div><div class="grid grid-3">';
+    html += '<section class="section"><div class="section-head"><div><h2>교육 과정</h2><p>필수 과정을 순서대로 학습하는 것을 추천합니다. 선택 과정은 전체 진행률에 포함되지 않습니다.</p></div></div><div class="grid course-grid">';
     A.courses.forEach(function (c) {
       var cp = P.course(c.id);
       html += '<a class="card card-link" href="' + R.href('courses') + '#' + c.id + '">' +
         '<div class="course-no">COURSE ' + c.no + '</div><h3 style="margin:4px 0">' + esc(c.title) + '</h3>' +
-        '<p class="muted" style="min-height:3em">' + esc(c.subtitle) + '</p>' +
+        '<p class="muted course-sub">' + esc(c.subtitle) + '</p>' +
         '<div style="margin:12px 0 8px">' + badge(cp.status) + ' <span class="muted"> · 모듈 ' + c.modules.length + '개 · 약 ' + P.totalMinutes(c.id) + '분</span></div>' +
         '<div class="progress-row">' + bar(cp.percent) + '<span class="pct">' + cp.percent + '%</span></div>' +
         '<p class="muted" style="margin-top:6px">' + cp.done + ' / ' + cp.total + ' 모듈 완료</p></a>';
@@ -119,9 +119,9 @@
       c.modules.forEach(function (m) {
         var st = P.status(m.id); var cta = moduleCta(m);
         html += '<div class="card module-item"><div class="module-main">' +
-          '<div class="module-meta"><strong>MODULE ' + String(m.no).padStart(2, '0') + '</strong>' + badge(st) + (m.optional ? '<span class="badge badge-todo">선택</span>' : '') + '<span>예상 ' + m.minutes + '분</span></div>' +
+          '<div class="module-meta"><strong>MODULE ' + String(m.no).padStart(2, '0') + '</strong>' + badge(st) + (m.optional ? '<span class="badge badge-todo">선택</span>' : '') + '<span>약 ' + m.minutes + '분 · 기본 ' + (P.contentOf(m.id).pages.length - (m.deep || []).length) + '쪽</span></div>' +
           '<h3>' + esc(m.title) + '</h3><p class="muted">' + esc(m.summary) + '</p>' +
-          '<ul class="topic-list">' + m.topics.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+          '</div>' +
           '<a class="btn ' + cta.cls + '" href="' + moduleCtaHref(m.id) + '">' + cta.label + '</a></div>';
       });
       html += '</section>';
@@ -141,7 +141,9 @@
           '<a href="' + moduleCtaHref(m.id) + '"><span class="toc-dot">' + (st === 'done' ? '✓' : '') + '</span><span>M' + String(m.no).padStart(2, '0') + ' ' + esc(m.title) + '</span></a>';
         if (active) {
           html += '<div class="toc-pages">';
-          P.contentOf(m.id).pages.forEach(function (p) {
+          var pages = P.contentOf(m.id).pages, deepShown = false;
+          pages.filter(function (p) { return !P.isDeep(m.id, p.id); }).concat(pages.filter(function (p) { return P.isDeep(m.id, p.id); })).forEach(function (p) {
+            if (!deepShown && P.isDeep(m.id, p.id)) { deepShown = true; html += '<div class="toc-deep">더 알아보기</div>'; }
             var bm = A.storage.get().bookmarks[m.id + '/' + p.id] ? ' ★' : '';
             html += '<a href="' + R.href('learn', m.id, p.id) + '" class="' + (p.id === pageId ? 'current' : '') + '"' + (p.id === pageId ? ' aria-current="page"' : '') + '>' + esc(p.title) + '<span>' + bm + '</span></a>';
           });
@@ -154,10 +156,18 @@
     return html;
   }
 
+  function deepLinks(m) {
+    var pages = P.contentOf(m.id).pages.filter(function (p) { return P.isDeep(m.id, p.id); });
+    if (!pages.length) return '';
+    return '<div class="deep-links"><h3>더 알아보기</h3><p class="muted">읽지 않아도 다음 모듈로 넘어갈 수 있습니다.</p><ul>' + pages.map(function (p) {
+      return '<li><a href="' + R.href('learn', m.id, p.id) + '">' + esc(p.title) + '</a></li>';
+    }).join('') + '</ul></div>';
+  }
+
   function renderPageBody(m, page) {
     switch (page.type) {
       case 'goals':
-        return '<div class="card"><ul class="check-list">' + page.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
+        return (m.gist ? '<p class="gist">' + esc(m.gist) + '</p>' : '') + '<div class="card"><ul class="check-list">' + page.items.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>';
       case 'concepts':
         return '<div class="grid grid-2">' + page.cards.map(function (c) {
           return '<div class="card concept-card"><h3>' + esc(c.term) + '</h3><p>' + esc(c.desc) + '</p></div>';
@@ -177,6 +187,7 @@
         return '<div id="quiz-root">' + quizHtml(m.id) + '</div>';
       case 'summary':
         return '<div class="card"><ul class="check-list">' + page.points.map(function (t) { return '<li>' + esc(t) + '</li>'; }).join('') + '</ul></div>' +
+          deepLinks(m) +
           '<div class="callout callout-ok" style="margin-top:24px">모든 단계를 마쳤다면 아래 <strong>학습 완료</strong> 버튼으로 이 모듈을 완료 처리하세요. 진행률이 자동으로 계산됩니다.</div>';
       case 'outline':
         return '<div class="notice">이 모듈의 상세 콘텐츠는 아직 작성되지 않았습니다. 아래는 예정된 학습 주제입니다. 콘텐츠가 완성되기 전에는 학습 완료 처리를 할 수 없습니다.</div>' +
@@ -195,6 +206,8 @@
     var idx = 0;
     for (var i = 0; i < pages.length; i++) { if (pages[i].id === pageId) idx = i; }
     var page = pages[idx];
+    var core = pages.filter(function (p) { return !P.isDeep(moduleId, p.id); });
+    var stepText = P.isDeep(moduleId, page.id) ? '더 알아보기' : (core.indexOf(page) + 1) + ' / ' + core.length;
     var prev = P.prev(moduleId, page.id);
     var next = P.next(moduleId, page.id);
     var st = P.status(moduleId);
@@ -224,10 +237,10 @@
       '<nav class="sidebar" id="sidebar" aria-label="교육 목차">' + sidebar(moduleId, page.id) + '</nav></div>' +
       '<main class="learn-main"><article class="learn-article">' +
       '<div class="crumbs"><a href="' + R.href('courses') + '">교육 과정</a><span>›</span><span>' + esc(c.title) + '</span><span>›</span><span>MODULE ' + String(m.no).padStart(2, '0') + '</span></div>' +
-      '<div class="learn-head"><div><div class="step-label">STEP ' + (idx + 1) + ' / ' + pages.length + ' · ' + esc(m.title) + '</div><h1 class="page-title">' + esc(page.title) + '</h1></div>' +
+      '<div class="learn-head"><div><div class="step-label">' + stepText + ' · ' + esc(m.title) + '</div><h1 class="page-title">' + esc(page.title) + '</h1></div>' +
       '<button class="bookmark-btn' + (bm ? ' on' : '') + '" data-action="toggle-bookmark" data-module="' + moduleId + '" data-page="' + page.id + '" aria-pressed="' + bm + '" aria-label="북마크" title="북마크">' + (bm ? '★' : '☆') + '</button></div>' +
       renderPageBody(m, page) +
-      '<details class="memo" open><summary>📝 학습 메모 (이 모듈)</summary><div class="memo-body"><textarea class="field" style="font-family:inherit" rows="4" data-memo="' + moduleId + '" placeholder="배운 점이나 질문을 자유롭게 적어 두세요. 자동으로 저장됩니다.">' + esc(noteVal) + '</textarea><div class="memo-status" id="memo-status" aria-live="polite"></div></div></details>' +
+      '<details class="memo"' + (noteVal ? ' open' : '') + '><summary>학습 메모 (이 모듈)</summary><div class="memo-body"><textarea class="field" style="font-family:inherit" rows="4" data-memo="' + moduleId + '" placeholder="배운 점이나 질문을 자유롭게 적어 두세요. 자동으로 저장됩니다.">' + esc(noteVal) + '</textarea><div class="memo-status" id="memo-status" aria-live="polite"></div></div></details>' +
       '<div class="learn-nav">' +
       (pt ? '<a class="btn btn-secondary prev" href="' + pt.href + '"><span><small>← 이전</small>' + esc(pt.label) + '</span></a>' : '<span></span>') +
       '<div class="complete">' + completeBtn + '</div>' +

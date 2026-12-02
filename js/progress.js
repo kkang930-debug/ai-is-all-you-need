@@ -75,15 +75,20 @@
     return -1;
   }
 
-  P.next = function (moduleId, pageId) {
-    var flat = P.flatPages(); var i = indexOf(moduleId, pageId);
-    return i >= 0 && i < flat.length - 1 ? flat[i + 1] : null;
+  /* deep 페이지는 [더 알아보기]에 모으고 이전/다음에서는 건너뛴다 */
+  P.isDeep = function (moduleId, pageId) {
+    return (A.findModule(moduleId).module.deep || []).indexOf(pageId) >= 0;
   };
+  function walk(moduleId, pageId, step) {
+    var flat = P.flatPages(); var i = indexOf(moduleId, pageId);
+    if (i < 0) return null;
+    do { i += step; } while (flat[i] && P.isDeep(flat[i].moduleId, flat[i].pageId));
+    return flat[i] || null;
+  }
 
-  P.prev = function (moduleId, pageId) {
-    var flat = P.flatPages(); var i = indexOf(moduleId, pageId);
-    return i > 0 ? flat[i - 1] : null;
-  };
+  P.next = function (moduleId, pageId) { return walk(moduleId, pageId, 1); };
+
+  P.prev = function (moduleId, pageId) { return walk(moduleId, pageId, -1); };
 
   P.firstPage = function (moduleId) {
     var c = P.contentOf(moduleId);

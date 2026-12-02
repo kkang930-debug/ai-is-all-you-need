@@ -10,6 +10,7 @@
   function rerender() {
     var y = window.scrollY;
     UI.render(currentRoute, true);
+    A.sim.mount();
     window.scrollTo(0, y);
   }
 
@@ -157,6 +158,7 @@
     A.router.start(function (route) {
       currentRoute = route;
       UI.render(route);
+      A.sim.mount();
       // #/courses#c02 같은 과정 앵커 지원
       var anchor = (window.location.hash.split('#')[2] || '');
       if (anchor) {
