@@ -21,7 +21,7 @@ AI를 제대로 쓰고 싶은 사람들을 위한 인터랙티브 안내서입�
 | 메모, 북마크, 전체 초기화, 새로고침 후 상태 유지 | 구현 |
 | 반응형(PC 사이드바 / 모바일 접이식 목차) | 구현 |
 | 필수 MODULE 01~09 콘텐츠 | 초안 작성 완료 (공개 전 담당자 검토 필요) |
-| 선택 MODULE 10~12 콘텐츠 (Claude Code 파일 정리, 웹 작업 자동화, 캐릭터 웹게임) | 초안 작성 완료 |
+| 선택 MODULE 10~13 콘텐츠 (Claude Code 파일 정리, 웹 작업 자동화, 캐릭터 웹게임, Skills·커넥터) | 초안 작성 완료 |
 
 전체 진행률은 필수 9개 모듈로 계산합니다. `courses.js`에서 `optional: true`인 모듈은 빠집니다.
 
@@ -40,7 +40,7 @@ ai-is-all-you-need/
 │  ├─ practice.js   실습 로직
 │  └─ ui.js         화면 렌더링
 └─ data/       courses · contents(m01) · quizzes(m01) · practices(m01) · glossary · receipts
-   └─ modules/ m02~m12 (모듈별 콘텐츠·퀴즈·실습), _helpers.js
+   └─ modules/ m02~m13 (모듈별 콘텐츠·퀴즈·실습), _helpers.js
 ```
 
 콘텐츠(`data/`)와 렌더링 로직(`js/`)이 분리되어 있습니다.

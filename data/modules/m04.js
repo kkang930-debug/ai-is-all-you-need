@@ -25,7 +25,8 @@
       H.code('나는 총무 담당자야. 사내 정수기 교체 안내문을 써 줘.\n- 대상: 전 직원\n- 일시: 다음 주 화요일 오전 10~12시\n- 톤: 친절하고 간결하게, 5문장 이내') +
       '<p>이어서 이렇게 요청해 보세요.</p>' +
       H.code('좋아. 제목을 3개 제안하고, 본문은 메신저 공지용으로 더 짧게 줄여 줘.') +
-      H.source([['Claude 시작하기', 'https://support.claude.com/en/articles/8114491-get-started-with-claude']]) },
+      H.note('note', '화면이 바뀌고 있습니다', '대화(Chat)와 Cowork가 하나로 합쳐지고 있습니다. 모드를 고르지 않고 한 대화에서 보고서, 엑셀, 발표 자료까지 맡길 수 있습니다. Pro·Max·Ultra부터 차례로 적용되므로 내 화면에 아직 없으면 지금 화면대로 따라 하면 됩니다. Skills, 커넥터, Claude Design은 선택 모듈 13에서 다룹니다.') +
+      H.source([['Claude 시작하기', 'https://support.claude.com/en/articles/8114491-get-started-with-claude'], ['Claude 변경 기록', 'https://claude.com/changelog']]) },
     { id: 'models', type: 'article', title: '모델 선택', html:
       '<p>현재 모델은 웹과 데스크톱에서는 입력창 아래, 모바일에서는 메시지 상자에 표시됩니다. 누르면 쓸 수 있는 다른 모델로 바꿀 수 있고, 답변에 들이는 노력(effort)과 확장 사고(extended thinking) 사용 여부도 정할 수 있습니다.</p>' +
       H.note('warn', '모델 이름을 외우지 마세요', '모델은 새로 나오고 사라집니다. 이 교재는 모델별 성능을 비교하지 않습니다. 내 화면의 모델 선택기가 가장 정확합니다.') +
@@ -35,7 +36,7 @@
     { id: 'manage', type: 'article', title: '대화 관리와 개인정보 설정', html:
       H.list(['<strong>주제마다 새 대화</strong>를 시작하면 앞 내용이 덜 섞입니다. 개인 요금제는 메모리가 기본으로 켜져 있어 이전 대화에서 정리된 정보가 쓰일 수 있습니다. 설정의 Your Claude(이전 화면은 Memory)에서 확인하세요.', '대화 <strong>이름을 바꿔</strong> 두면 나중에 찾기 쉽습니다.', '개인 요금제에서 <strong>삭제</strong>한 대화는 기록에서 바로 사라지고, 백엔드 시스템에서는 30일 안에 삭제됩니다. 예외도 있습니다.']) +
       H.fold('삭제해도 더 오래 보관될 수 있는 경우', H.list(['모델 개선을 허용한 대화: 비식별 형태로 최대 5년', '정책 위반으로 표시된 대화: 최대 2년', '좋아요·싫어요 등 의견과 함께 보낸 데이터: 5년', '법에서 요구하는 경우 등']) ) +
-      '<h3>시크릿 대화</h3><p>모든 요금제에서 쓸 수 있습니다. 대화 기록과 메모리에 저장되지 않고 모델 학습에도 쓰이지 않습니다. 하지만 <strong>완전히 사라지는 것은 아닙니다.</strong> 기본 30일 동안 보관되며, Team·Enterprise에서는 조직의 데이터 내보내기에 포함될 수 있습니다. 닫으면 다시 열 수 없습니다.</p>' +
+      '<h3>시크릿 대화</h3><p>모든 요금제에서 쓸 수 있습니다. 대화 기록과 메모리에 저장되지 않고 모델 학습에도 쓰이지 않습니다. 하지만 <strong>완전히 사라지는 것은 아닙니다.</strong> 기본 30일 동안 보관되며, Team·Enterprise에서는 조직의 데이터 내보내기에 포함될 수 있습니다. 닫으면 다시 열 수 없습니다. 새 화면에서는 시크릿 대화에서 파일 만들기와 코드 실행을 쓸 수 없습니다.</p>' +
       '<h3>학습에 쓰이나요?</h3><p>개인 요금제에서 모델 개선 설정을 허용하면 대화가 학습에 쓰일 수 있습니다. 안전 검토 대상이 되거나 별도로 동의한 경우에도 쓰일 수 있고, 답변에 남긴 평가(좋아요·싫어요)도 학습에 쓰일 수 있습니다. 설정은 <strong>개인정보 설정</strong>에서 확인하세요. 회사용 요금제는 정책이 따로 있습니다.</p>' +
       H.note('danger', '회사 자료', '설정과 관계없이 회사 자료를 입력해도 되는지 사내 정책을 먼저 확인하세요.') +
       H.source([['대화 삭제·이름 변경', 'https://support.claude.com/en/articles/8230524-delete-or-rename-a-conversation'], ['보관 기간', 'https://privacy.claude.com/en/articles/10023548-how-long-do-you-store-my-data'], ['메모리', 'https://support.claude.com/en/articles/11817273-use-claude-s-chat-search-and-memory-to-build-on-previous-context'], ['시크릿 대화', 'https://support.claude.com/en/articles/12260368-use-incognito-chats'], ['학습 사용 여부', 'https://privacy.claude.com/en/articles/10023580-is-my-data-used-for-model-training']]) },
@@ -55,7 +56,7 @@
       H.source([['파일 업로드', 'https://support.claude.com/en/articles/8241126-upload-files-to-claude']]) },
     { id: 'artifacts', type: 'article', title: 'Artifacts 활용', html:
       '<p>문서, 발표 자료, 디자인, 간단한 도구를 만들면 대화 옆에 결과물이 열립니다. 내용이 충분히 길고 독립적이며 다시 쓸 만할 때 만들어집니다.</p>' +
-      H.list(['대화에서 만들어 달라고 요청하고, 이어서 수정을 요청합니다.', '처음에는 비공개이며 직접 공유해야 다른 사람이 볼 수 있습니다.', '기능 설정에서 코드 실행 및 파일 생성(Cloud code execution and file creation)이 켜져 있어야 합니다.', '일부 템플릿은 요금제에 따라 쓸 수 없습니다.']) +
+      H.list(['대화에서 만들어 달라고 요청하고, 이어서 수정을 요청합니다.', '처음에는 비공개이며 직접 공유해야 다른 사람이 볼 수 있습니다.', '설정에서 파일 만들기·편집(Create and edit files, 이전 화면은 Cloud code execution and file creation)이 켜져 있어야 합니다.', '일부 템플릿은 요금제에 따라 쓸 수 없습니다.']) +
       H.code('팀 점심 비용을 사람 수로 나누는 계산기를 Artifact로 만들어 줘.\n- 입력: 총금액, 사람 수\n- 결과: 1인당 금액(10원 단위 올림)과 더 걷는 금액\n- 사람 수가 0이면 안내 문구 표시') +
       H.source([['Artifacts란?', 'https://support.claude.com/en/articles/17153992-what-are-artifacts-and-how-do-i-use-them']]) },
     { id: 'claude-code', type: 'article', title: '[선택] Claude Code 시작하기', html:
@@ -69,8 +70,8 @@
       '<p>설치 후 <strong>새 터미널</strong>에서 버전을 확인하고, 작업할 폴더로 이동해 실행합니다. 처음 실행하면 브라우저에서 로그인합니다.</p>' +
       H.code('claude --version\ncd 작업할폴더\nclaude') +
       '<h3>권한 모드</h3>' +
-      H.table(['모드', '묻지 않고 하는 일'], [['Manual', '작업 폴더의 파일 읽기 등. 수정과 명령은 확인을 받음'], ['Accept edits', '작업 폴더 안의 파일 수정과 이동·<strong>삭제</strong> 같은 기본 파일 명령. 그 밖의 명령은 대부분 확인을 받음'], ['Plan', '읽고 계획만 제안. 승인 전에는 수정하지 않음'], ['Auto', '별도 분류 모델이 위험한 작업을 막으면서 진행. 안전을 보장하지는 않음']]) +
-      '<p>터미널에서는 <code>Shift+Tab</code>으로 바꿉니다. 처음에는 Plan이나 Manual을 추천합니다. 확인을 모두 끄는 bypassPermissions는 격리된 환경 전용입니다.</p>' +
+      H.table(['모드', '묻지 않고 하는 일'], [['Manual', '작업 폴더의 파일 읽기 등. 수정과 명령은 확인을 받음'], ['Accept edits', '작업 폴더 안의 파일 수정과 이동·<strong>삭제</strong> 같은 기본 파일 명령. 그 밖의 명령은 대부분 확인을 받음'], ['Plan', '파일을 읽고 탐색용 명령을 실행해 계획을 제안. 승인 전에는 소스 파일을 고치지 않음'], ['Auto', '별도 분류 모델이 위험한 작업을 막으면서 진행. 안전을 보장하지는 않음']]) +
+      '<p>터미널에서는 <code>Shift+Tab</code>으로 바꿉니다. 최신 버전은 Auto로 시작할 수 있으니, 처음에는 Plan이나 Manual로 바꿔 쓰기를 추천합니다. 확인을 모두 끄는 bypassPermissions는 격리된 환경 전용입니다.</p>' +
       H.source([['설치', 'https://code.claude.com/docs/en/setup'], ['빠른 시작', 'https://code.claude.com/docs/en/quickstart'], ['데스크톱 앱', 'https://code.claude.com/docs/en/desktop-quickstart'], ['권한 모드', 'https://code.claude.com/docs/en/permission-modes']]) },
     { id: 'cautions', type: 'article', title: '사용 시 주의사항', html:
       H.list(['답변이 자연스러워도 틀릴 수 있습니다. 중요한 내용은 원본이나 공식 자료로 확인합니다.', '주민등록번호, 비밀번호, 카드번호, 고객 정보는 입력하지 않습니다.', '공유하기 전에 대화와 결과물에 민감한 내용이 없는지 봅니다.', '사용량 한도는 요금제와 시점에 따라 다릅니다.']) +

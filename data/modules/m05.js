@@ -28,7 +28,7 @@
     { id: 'role-context', type: 'article', title: 'Role과 Context', html:
       '<h3>Role</h3><p>역할은 <strong>말투와 관점</strong>을 맞추는 데 씁니다. <strong>더 똑똑하게 만드는 주문은 아닙니다.</strong></p>' +
       H.table(['기대', '실제'], [['친절한 안내문 말투, 면접관 시점의 질문', '도움이 될 수 있음'], ['"세계 최고 전문가"라고 쓰면 사실을 더 잘 맞힘', '기대하기 어려움'], ['"변호사처럼"이라고 쓰면 자격이나 책임이 생김', '생기지 않음']]) +
-      '<p>' + H.FACT + ' 2024년에 발표된 연구에서 162가지 역할을 사실 질문 2,410개로 시험했더니, 역할을 넣어도 정확도가 대체로 나아지지 않거나 조금 나빠졌습니다. 당시 모델 4개 계열의 결과입니다. Claude 공식 문서는 역할이 동작과 말투를 용도에 맞추는 데 도움이 된다고 안내합니다.</p>' +
+      '<p>' + H.FACT + ' 2024년에 발표된 연구에서 162가지 역할을 사실 질문 2,410개로 시험했더니, 역할을 넣어도 정확도가 나아지지 않았습니다. 당시 모델 4개 계열의 결과입니다. Claude 공식 문서는 역할이 동작과 말투를 용도에 맞추는 데 도움이 된다고 안내합니다.</p>' +
       H.note('note', '우선순위', '시간이 없다면 역할보다 맥락, 할 일, 예시를 먼저 구체적으로 쓰세요.') +
       H.source([['역할 효과 연구', 'https://aclanthology.org/2024.findings-emnlp.888/'], ['Claude 프롬프트 모범 사례', 'https://platform.claude.com/docs/en/build-with-claude/prompt-engineering/claude-prompting-best-practices']]) +
       H.code('너는 처음 입사한 직원을 돕는 친절한 총무 담당자야.') +
@@ -92,7 +92,7 @@
       { text: '너는 친절한 교육 담당자야.', answer: 'role', explain: '관점과 말투를 정합니다.' },
       { text: '독자는 AI를 처음 쓰는 직원이야.', answer: 'context', explain: '독자에 관한 배경입니다.' },
       { text: '아래 메모를 요약해 줘.', answer: 'task', explain: '해야 할 일입니다.' },
-      { text: '메모에 없는 내용은 추가하지 마.', answer: 'constraint', explain: '지켜야 할 조건입니다.' },
+      { text: '메모에 없는 내용은 "확인 필요"라고 써 줘.', answer: 'constraint', explain: '지켜야 할 조건입니다.' },
       { text: '할 일과 기한이 있는 표로 보여 줘.', answer: 'output', explain: '결과의 형식입니다.' }
     ], note: '실제 문장은 여러 요소를 함께 담을 수 있습니다.'
   };

@@ -10,7 +10,7 @@
       subtitle: 'AI가 무엇인지, 어떻게 작동하는지 이해하는 과정',
       modules: [
         { id: 'm01', no: 1, title: 'AI와 생성형 AI', minutes: 40, deep: ['concepts'],
-          gist: 'AI는 데이터에서 규칙을 배우고, 생성형 AI는 배운 것으로 새 글과 그림을 만듭니다.',
+          gist: '머신러닝은 데이터에서 패턴을 배우고, 생성형 AI는 배운 것으로 새 글과 그림을 만듭니다.',
           summary: 'AI·머신러닝·딥러닝·생성형 AI의 관계와 차이를 이해합니다.',
           topics: ['인공지능이란 무엇인가?', 'AI의 발전 과정', '머신러닝과 딥러닝', '생성형 AI의 개념', '기존 AI와 생성형 AI의 차이', '생활·업무 활용 사례'] },
         { id: 'm02', no: 2, title: 'LLM의 작동 원리', minutes: 40, deep: ['concepts', 'embedding', 'attention', 'generation', 'cases', 'visual'],
@@ -61,8 +61,8 @@
     },
     {
       /* optional 모듈은 전체 진행률 계산에서 제외된다 (progress.js) */
-      id: 'c04', no: '04', title: 'Claude Code in Action (선택)',
-      subtitle: '파일 정리, 웹 작업, 게임 만들기를 실습하는 선택 과정',
+      id: 'c04', no: '04', title: 'Claude 심화 실습 (선택)',
+      subtitle: '파일 정리, 웹 작업, 게임 만들기, Skills·커넥터를 실습하는 선택 과정',
       modules: [
         { id: 'm10', no: 10, title: 'Claude Code로 파일 정리', minutes: 45, deep: ['concepts', 'cases', 'visual'],
           gist: '계획을 먼저 보고, 조금만 시험한 뒤 맡기세요.', optional: true,
@@ -75,7 +75,11 @@
         { id: 'm12', no: 12, title: '캐릭터 웹게임 만들기', minutes: 45, deep: ['concepts', 'cases', 'visual'],
           gist: '캐릭터와 규칙을 정하고, 하나씩 바꾸며 만드세요.', optional: true,
           summary: '나만의 캐릭터로 아이와 함께 즐길 간단한 웹게임을 만듭니다.',
-          topics: ['게임 플레이', '캐릭터 만들기', '게임 규칙', 'Claude로 구현', '내 게임으로 바꾸기'] }
+          topics: ['게임 플레이', '캐릭터 만들기', '게임 규칙', 'Claude로 구현', '내 게임으로 바꾸기'] },
+        { id: 'm13', no: 13, title: 'Skills·커넥터로 일 맡기기', minutes: 45, deep: ['concepts', 'schedule', 'cases', 'visual'],
+          gist: '반복하는 일은 Skill로, 다른 서비스는 연결해서 읽기부터 시작하세요.', optional: true,
+          summary: '회의록 Skill, 드라이브·슬랙 연결, Claude Design 발표 자료를 실습합니다.',
+          topics: ['무엇을 언제 쓰나', '회의록 Skill 만들기', '드라이브 문서 요약', '슬랙 연동', 'Claude Design 발표 자료', '예약 작업'] }
       ]
     }
   ];

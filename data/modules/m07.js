@@ -42,7 +42,7 @@
       '<div class="flow"><div>AI 1이<br>만든다</div><span>→</span><div>AI 2가<br>문제를 찾는다</div><span>→</span><div>원본·공식 문서로<br>확인한다</div><span>→</span><div>사람이<br>결정한다</div></div>' +
       H.code('아래 자료를 엄격한 검토자로서 읽어 줘. 칭찬은 빼고 고칠 것만 중요한 순서로 최대 10개 적어 줘.\n- 문제가 된 문장 / 이유 / 고친 문장 / 확인할 공식 출처\n- 확인하지 못한 내용은 "확인 필요"라고 쓰기\n- 끝까지 읽지 못했으면 어디까지 읽었는지 먼저 말하기\n\n[개인정보와 기밀을 뺀 자료]') +
       '<h3>실제로 해 보니</h3><p>이 교재를 ChatGPT에 검토시켜 지적 13개를 받았고, Claude Code가 공식 문서와 다시 대조했습니다.</p>' +
-      H.table(['결과', '개수', '예'], [['반영', '10', '크롤링 예제에 재고 열이 빠져 있었음. 일부는 표현만 고침'], ['이미 교재에 있음', '1', '메모리 설명이 바로 아래 표에 있었음'], ['공식 문서와 달라 반영하지 않음', '2', '현재 공식 문서에 있는 보관 기간과 설치 사양을 확인이 안 된다고 함']]) +
+      H.table(['결과', '개수', '예'], [['반영', '10', '크롤링 예제에 재고 열이 빠져 있었음. 일부는 표현만 고침'], ['이미 교재에 있음', '1', '메모리 설명이 바로 아래 표에 있었음'], ['공식 문서와 달라 반영하지 않음', '2', '공식 문서에 있는 보관 기간과 설치 사양을 확인되지 않는다고 잘못 지적함']]) +
       H.note('warn', '두 AI가 같은 말을 해도', '둘 다 틀릴 수 있습니다. 다른 AI의 지적은 정답이 아니라 <strong>확인할 목록</strong>입니다. 여러 서비스에 올리는 만큼 개인정보와 회사 자료는 더 조심하세요.') +
       H.source([['ChatGPT 기능', 'https://help.openai.com/en/articles/9260256-chatgpt-capabilities-overview'], ['Claude Code 개요', 'https://code.claude.com/docs/en/overview'], ['Gemini 이미지 생성', 'https://gemini.google/overview/image-generation/']]) },
     { id: 'process', type: 'article', title: '업무 프로세스 분석', html:
