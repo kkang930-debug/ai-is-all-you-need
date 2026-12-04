@@ -78,14 +78,14 @@
       html += '<div class="notice">이 브라우저에서는 학습 기록을 저장할 수 없어 새로고침하면 진행 상황이 사라집니다. (사생활 보호 모드 등)</div>';
     }
     html += '<section class="hero"><div class="hero-in"><div>' +
-      '<p class="hero-club">우리끼리 희희낙낙 모임의 AI 공부방</p>' +
+      '<p class="hero-club">AI를 제대로 쓰고 싶은 사람들을 위한 안내서</p>' +
       '<h1>AI Is All You Need</h1>' +
       '<p class="slogan">AI를 이해하고, 업무에 써먹어 보자!</p>' +
       '<p class="intro">AI가 처음이어도 괜찮습니다. AI가 무엇인지 알아보고, Claude를 직접 써 보고, 내 일에 적용하는 데까지 차근차근 갑니다.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="' + R.href('learn', resume.moduleId, resume.pageId) + '">' + esc(resumeLabel) + '</a>' +
       (resume.started ? '<a class="btn btn-secondary" href="' + R.href('learn', A.allModules()[0].module.id, P.firstPage(A.allModules()[0].module.id)) + '">처음부터 시작하기</a>' : '') +
       '<a class="btn btn-secondary" href="' + R.href('courses') + '">전체 과정 보기</a></div></div>' +
-      '<div class="faces" aria-hidden="true">' + ['희', '희', '낙', '낙'].map(function (t) {
+      '<div class="faces" aria-hidden="true">' + ['잘', '써', '보', '자'].map(function (t) {
         return '<span class="face">' + t + '<svg viewBox="0 0 60 20"><path d="M6 4 Q30 26 54 4"/></svg></span>';
       }).join('') + '</div></div>' +
       '<div class="hero-status"><span class="hero-progress">전체 진행률: 필수 모듈 ' + o.done + ' / ' + o.total + ' 완료 (' + o.percent + '%)</span>' + bar(o.percent) +

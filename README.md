@@ -2,7 +2,7 @@
 
 > AI를 이해하고, 업무에 써먹어 보자!
 
-AI 입문자를 위한 인터랙티브 교육 웹 애플리케이션입니다. HTML5 · CSS3 · Vanilla JavaScript만 사용하며 서버와 DB가 없습니다. 학습 기록은 브라우저 LocalStorage에 저장됩니다.
+AI를 제대로 쓰고 싶은 사람들을 위한 인터랙티브 안내서입니다. HTML5 · CSS3 · Vanilla JavaScript만 사용하며 서버와 DB가 없습니다. 학습 기록은 브라우저 LocalStorage에 저장됩니다.
 
 ## 실행 방법
 

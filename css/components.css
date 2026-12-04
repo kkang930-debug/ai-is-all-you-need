@@ -301,7 +301,7 @@ textarea.field { min-height: 140px; resize: vertical; font-family: var(--font-mo
 .k-rule { background: var(--danger); }
 .k-new { background: var(--text); }
 
-/* 첫 화면: 모임 이름 글자가 웃는 얼굴 */
+/* 첫 화면: '잘 써 보자' 글자가 웃는 얼굴 */
 .hero { display: block; background: var(--deep); color: #fff; border: 0; border-radius: 0; padding: var(--sp-7) max(var(--sp-5), calc((100vw - 1120px) / 2 + var(--sp-5))) var(--sp-5); margin: calc(-1 * var(--sp-6)) calc(50% - 50vw) 0; }
 .hero-in { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: var(--sp-7); align-items: center; }
 .hero-club { color: var(--lime); font-weight: 700; font-size: var(--fs-lg); }
