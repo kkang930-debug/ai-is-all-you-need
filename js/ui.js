@@ -81,13 +81,14 @@
       '<p class="hero-club">AI를 제대로 쓰고 싶은 사람들을 위한 안내서</p>' +
       '<h1>AI Is All You Need</h1>' +
       '<p class="slogan">AI를 이해하고, 업무에 써먹어 보자!</p>' +
-      '<p class="intro">AI가 처음이어도 괜찮습니다. AI가 무엇인지 알아보고, Claude를 직접 써 보고, 내 일에 적용하는 데까지 차근차근 갑니다.</p>' +
+      '<p class="intro">AI가 처음이어도 괜찮습니다. AI가 무엇인지 알아보고, Claude를 직접 써 보고, 내 일에 적용하는 데까지 차근차근 배워 봅시다.</p>' +
       '<div class="hero-actions"><a class="btn btn-primary" href="' + R.href('learn', resume.moduleId, resume.pageId) + '">' + esc(resumeLabel) + '</a>' +
       (resume.started ? '<a class="btn btn-secondary" href="' + R.href('learn', A.allModules()[0].module.id, P.firstPage(A.allModules()[0].module.id)) + '">처음부터 시작하기</a>' : '') +
       '<a class="btn btn-secondary" href="' + R.href('courses') + '">전체 과정 보기</a></div></div>' +
-      '<div class="faces" aria-hidden="true">' + ['잘', '써', '보', '자'].map(function (t) {
-        return '<span class="face">' + t + '<svg viewBox="0 0 60 20"><path d="M6 4 Q30 26 54 4"/></svg></span>';
-      }).join('') + '</div></div>' +
+      '<div class="hq" aria-hidden="true">' +
+        '<div class="hq-card hq-bad"><span class="hq-label">대충 물으면</span><p>요약해 줘</p></div>' +
+        '<div class="hq-card hq-good"><span class="hq-label">제대로 물으면</span><p>회의 메모를 3줄로 요약해 줘.<br>- 결정된 것부터<br>- 담당자와 마감일 표시<br>- 모르는 건 [확인 필요]<span class="caret"></span></p></div>' +
+      '</div></div>' +
       '<div class="hero-status"><span class="hero-progress">전체 진행률: 필수 모듈 ' + o.done + ' / ' + o.total + ' 완료 (' + o.percent + '%)</span>' + bar(o.percent) +
       (s.prevVisit ? '<span class="hero-note">마지막 접속: ' + esc(fmtDate(s.prevVisit)) + '</span>' : '') + '</div></section>';
 
