@@ -25,7 +25,7 @@
       H.code('나는 총무 담당자야. 사내 정수기 교체 안내문을 써 줘.\n- 대상: 전 직원\n- 일시: 다음 주 화요일 오전 10~12시\n- 톤: 친절하고 간결하게, 5문장 이내') +
       '<p>이어서 이렇게 요청해 보세요.</p>' +
       H.code('좋아. 제목을 3개 제안하고, 본문은 메신저 공지용으로 더 짧게 줄여 줘.') +
-      H.note('note', '화면이 바뀌고 있습니다', '대화(Chat)와 Cowork가 하나로 합쳐지고 있습니다. 모드를 고르지 않고 한 대화에서 보고서, 엑셀, 발표 자료까지 맡길 수 있습니다. Pro·Max·Ultra부터 차례로 적용되므로 내 화면에 아직 없으면 지금 화면대로 따라 하면 됩니다. Skills, 커넥터, Claude Design은 선택 모듈 13에서 다룹니다.') +
+      H.note('note', '화면이 바뀌고 있습니다', '대화(Chat)와 Cowork가 하나로 합쳐지고 있습니다. 모드를 고르지 않고 한 대화에서 보고서, 엑셀, 발표 자료까지 맡길 수 있습니다. Pro·Max·Ultra부터 차례로 적용되므로 내 화면에 아직 없으면 지금 화면대로 따라 하면 됩니다. Skills, 커넥터, Claude Design은 선택 모듈 14에서 다룹니다.') +
       H.source([['Claude 시작하기', 'https://support.claude.com/en/articles/8114491-get-started-with-claude'], ['Claude 변경 기록', 'https://claude.com/changelog']]) },
     { id: 'models', type: 'article', title: '모델 선택', html:
       '<p>현재 모델은 웹과 데스크톱에서는 입력창 아래, 모바일에서는 메시지 상자에 표시됩니다. 누르면 쓸 수 있는 다른 모델로 바꿀 수 있고, 답변에 들이는 노력(effort)과 확장 사고(extended thinking) 사용 여부도 정할 수 있습니다.</p>' +
