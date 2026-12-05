@@ -498,6 +498,31 @@
     return html + '</div>';
   };
 
+  /* 첫 화면 '제대로 물으면' 카드: 한 글자씩 타이핑. 움직임 줄이기 설정이면 그대로 둔다 */
+  function typeHero() {
+    var p = $('.hq-good p');
+    if (!p || (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches)) return;
+    var text = '회의 메모를 3줄로 요약해 줘.\n- 결정된 것부터\n- 담당자와 마감일 표시\n- 모르는 건 [확인 필요]';
+    var i = 0, started = 0;
+    p.style.minHeight = p.offsetHeight + 'px';
+    function draw() { p.innerHTML = esc(text.slice(0, i)).replace(/\n/g, '<br>') + '<span class="caret"></span>'; }
+    function step() {
+      if (!p.isConnected) return;
+      i++; draw();
+      if (i < text.length) { setTimeout(step, text.charAt(i - 1) === '\n' ? 320 : 70); return; }
+      p.classList.remove('typing');
+      setTimeout(cycle, Math.max(1000, 10000 - (Date.now() - started)));  /* 10초마다 다시 */
+    }
+    function cycle() {
+      if (!p.isConnected) return;
+      i = 0; started = Date.now();
+      p.classList.add('typing');
+      draw();
+      setTimeout(step, 700);
+    }
+    cycle();
+  }
+
   /* ───────── main render ───────── */
   UI.refreshSidebar = function (moduleId, pageId) {
     var sb = $('#sidebar');
@@ -530,6 +555,7 @@
     document.title = title;
     UI.updateHeader(route);
     if (!keepScroll) window.scrollTo(0, 0);
+    if (route.name === 'dashboard') typeHero();
   };
 
   A.ui = UI;

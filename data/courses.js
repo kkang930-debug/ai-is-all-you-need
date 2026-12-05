@@ -62,7 +62,7 @@
     {
       /* optional 모듈은 전체 진행률 계산에서 제외된다 (progress.js) */
       id: 'c04', no: '04', title: 'Claude 심화 실습 (선택)',
-      subtitle: '파일 정리, 웹 작업, 게임 만들기, Skills·커넥터를 실습하는 선택 과정',
+      subtitle: '파일 정리, 웹 작업, 게임, Skills·커넥터, 실제 대화 사례를 다루는 선택 과정',
       modules: [
         { id: 'm10', no: 10, title: 'Claude Code로 파일 정리', minutes: 45, deep: ['concepts', 'cases', 'visual'],
           gist: '계획을 먼저 보고, 조금만 시험한 뒤 맡기세요.', optional: true,
@@ -79,7 +79,11 @@
         { id: 'm13', no: 13, title: 'Skills·커넥터로 일 맡기기', minutes: 45, deep: ['concepts', 'schedule', 'cases', 'visual'],
           gist: '반복하는 일은 Skill로, 다른 서비스는 연결해서 읽기부터 시작하세요.', optional: true,
           summary: '회의록 Skill, 드라이브·슬랙 연결, Claude Design 발표 자료를 실습합니다.',
-          topics: ['무엇을 언제 쓰나', '회의록 Skill 만들기', '드라이브 문서 요약', '커넥터와 MCP', '슬랙 연동', 'Claude Design 발표 자료', '예약 작업'] }
+          topics: ['무엇을 언제 쓰나', '회의록 Skill 만들기', '드라이브 문서 요약', '커넥터와 MCP', '슬랙 연동', 'Claude Design 발표 자료', '예약 작업'] },
+        { id: 'm14', no: 14, title: '실제 대화로 배우는 프롬프트', minutes: 40, deep: ['concepts', 'cases', 'patterns'],
+          gist: '맞춤법보다 무엇을, 왜, 어디까지가 중요합니다.', optional: true,
+          summary: '이 사이트를 만들며 실제로 보낸 요청으로 오해를 줄이는 말하기를 배웁니다.',
+          topics: ['이 모듈을 읽는 법', 'AI가 오해하기 쉬운 요청', '맡기고 하나씩 더하기', '자리 비울 때 맡기기', '할 수 있는지 묻고 의심하기', '그림 그리듯 말하기', '배운 것을 나누기'] }
       ]
     }
   ];

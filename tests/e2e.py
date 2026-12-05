@@ -28,7 +28,7 @@ with sync_playwright() as p:
     # courses
     page.click("a[data-nav=courses]")
     page.wait_for_selector(".module-item")
-    check("13 module cards", page.locator(".module-item").count() == 13)
+    check("14 module cards", page.locator(".module-item").count() == 14)
     drafts = page.evaluate("Object.keys(AIYN.contents).filter(k => AIYN.contents[k].draft)")
     check("draft badges match data", page.locator(".module-item .badge-draft").count() == len(drafts), str(len(drafts)))
 
@@ -36,7 +36,7 @@ with sync_playwright() as p:
     page.goto(ROOT + "#/")
     page.click(".course-grid .card-link >> nth=1")
     page.wait_for_selector(".module-item")
-    check("course anchor routes to courses", "#/courses" in page.url and page.locator(".module-item").count() == 13, page.url)
+    check("course anchor routes to courses", "#/courses" in page.url and page.locator(".module-item").count() == 14, page.url)
 
     # start learning
     page.goto(ROOT + "#/")

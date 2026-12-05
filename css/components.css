@@ -318,6 +318,7 @@ textarea.field { min-height: 140px; resize: vertical; font-family: var(--font-mo
 .hq-good .hq-label { color: var(--lime); }
 .caret { display: inline-block; width: 0.55em; height: 1.1em; margin-left: 2px; vertical-align: -0.2em; background: var(--lime); animation: caret 1s steps(1) infinite; }
 @keyframes caret { 50% { opacity: 0; } }
+.typing .caret { animation: none; }
 @media (prefers-reduced-motion: reduce) { .caret { animation: none; } }
 .hero-status { display: flex; flex-wrap: wrap; align-items: center; gap: var(--sp-2) var(--sp-4); margin-top: var(--sp-6); padding-top: var(--sp-4); border-top: 1px solid rgba(255, 255, 255, 0.25); }
 .hero-status .bar { flex: 1 1 160px; background: rgba(255, 255, 255, 0.22); }
