@@ -14,6 +14,7 @@
     { id: 'concepts', type: 'concepts', title: '핵심 개념', cards: [
       { term: 'Skill', desc: '자주 하는 일의 지침, 양식, 예시를 묶어 둔 것입니다. 필요할 때 Claude가 꺼내 씁니다.' },
       { term: '커넥터', desc: 'Google Drive, Slack 같은 다른 서비스를 Claude와 연결하는 기능입니다.' },
+      { term: 'MCP', desc: 'AI와 다른 서비스를 연결하는 공개 표준입니다. 커넥터가 이 방식으로 동작합니다.' },
       { term: '플러그인', desc: 'Skill, 커넥터 등을 한 묶음으로 설치하는 꾸러미입니다.' },
       { term: 'Claude Design', desc: '대화로 발표 자료, 문서, 화면 시안을 만드는 기능입니다.' },
       { term: '예약 작업', desc: '정해 둔 시간에 같은 요청을 자동으로 실행하는 기능입니다.' },
@@ -48,8 +49,23 @@
       H.code('그중 "상반기 결과 보고" 문서를 팀장님 보고용으로 5줄 요약해 줘.\n- 숫자는 문서의 표에서 그대로 옮기고 위치(쪽이나 제목)를 함께 표시\n- 문서에 없는 내용은 [확인 필요]') +
       H.note('danger', '연결 범위를 좁게', '회사 드라이브를 연결하기 전에 사내 정책을 확인하세요. 필요 없어진 커넥터는 연결을 끊습니다.') +
       H.source([['커넥터', 'https://support.claude.com/en/articles/11176164-use-connectors-to-extend-claude-s-capabilities']]) },
+    { id: 'mcp', type: 'article', title: '커넥터와 MCP', html:
+      '<p>' + H.FACT + ' 커넥터는 <strong>MCP(Model Context Protocol)</strong>라는 공개 표준으로 연결됩니다. MCP는 AI가 다른 서비스의 자료를 읽거나 기능을 쓸 수 있게 정한 약속입니다. Anthropic이 2024년에 공개했고, 지금은 여러 회사의 AI 도구가 함께 씁니다.</p>' +
+      '<p>' + H.ANALOGY + ' 충전기 단자를 USB-C 하나로 맞추면 어느 기기든 꽂을 수 있는 것과 비슷합니다. 서비스가 MCP 서버를 하나 만들어 두면 Claude 같은 여러 AI 도구가 같은 방식으로 연결합니다.</p>' +
+      '<h3>MCP를 만나는 세 가지 경로</h3>' +
+      H.table(['경로', '어떻게', '누구에게'], [
+        ['목록에 있는 커넥터', 'Claude 설정의 커넥터 화면에서 고르고 로그인. 예제 2·3의 드라이브와 슬랙이 여기에 해당', '모든 사용자. MCP를 몰라도 됨'],
+        ['직접 추가하는 커넥터', '목록에 없는 서비스의 MCP 서버 주소(URL)를 넣어 연결', '무료는 1개까지. 서비스가 MCP 서버 주소를 공개한 경우'],
+        ['Claude Code', '터미널에서 <code>claude mcp add</code> 명령으로 연결', '선택 과정(MODULE 10·11)을 해 본 사람']
+      ]) +
+      '<h3>Claude Code에서 연결해 보기</h3>' +
+      '<p>서비스가 안내하는 MCP 서버 주소를 넣습니다. 이름은 내가 정합니다.</p>' +
+      H.code('claude mcp add --transport http 이름 서버주소') +
+      H.list(['연결한 뒤 Claude Code 안에서 <code>/mcp</code>를 입력하면 연결 상태를 보고 로그인할 수 있습니다.', '연결이 끝나면 "슬랙에서 오늘 나를 언급한 메시지 요약해 줘"처럼 평소 말로 요청합니다.']) +
+      H.note('danger', '믿을 수 있는 서버만', 'MCP 서버는 내 자료를 읽고 행동할 수 있습니다. 서비스 회사가 직접 공개한 서버나 회사가 허락한 서버만 연결하세요. 서버가 가져온 글 속에 Claude에게 일을 시키는 문장이 숨어 있을 수 있습니다(MODULE 11의 프롬프트 인젝션).') +
+      H.source([['MCP 소개', 'https://modelcontextprotocol.io/introduction'], ['직접 추가하는 커넥터', 'https://support.claude.com/en/articles/11175166-getting-started-with-custom-connectors-using-remote-mcp'], ['Claude Code의 MCP', 'https://code.claude.com/docs/en/mcp']]) },
     { id: 'slack', type: 'article', title: '예제 3. 슬랙 연동하기', html:
-      '<p>슬랙은 두 가지 방법으로 연결합니다. 어떤 계정을 쓰는지에 따라 고르세요.</p>' +
+      '<p>슬랙은 두 가지 방법으로 연결합니다. 슬랙 커넥터도 앞에서 본 MCP로 연결됩니다. 어떤 계정을 쓰는지에 따라 고르세요.</p>' +
       H.table(['방법', '누가', '어떻게 쓰나'], [
         ['슬랙 커넥터', '개인 요금제(무료·Pro·Max 등)', 'Claude 대화에서 내 슬랙 채널과 메시지를 찾아 읽고 요약'],
         ['Claude Tag', 'Team·Enterprise (베타)', '회사 슬랙 채널에서 Claude를 불러 팀이 함께 사용. 관리자가 설치']
@@ -86,6 +102,7 @@
     { id: 'quiz', type: 'quiz', title: '이해도 확인 퀴즈' },
     { id: 'summary', type: 'summary', title: '핵심 내용 요약', points: [
       '반복하는 형식은 Skill, 다른 서비스의 자료는 커넥터, 발표 자료는 Claude Design으로 해결합니다.',
+      '커넥터는 MCP라는 표준으로 연결됩니다. 목록에 없는 서비스는 MCP 서버 주소로 직접 추가합니다.',
       'Claude는 연결한 서비스에서 내 권한만큼 볼 수 있습니다.',
       '처음에는 읽기만 하는 요청으로 시험합니다.',
       '메시지 보내기 같은 되돌리기 어려운 일은 초안을 보고 내가 직접 합니다.',

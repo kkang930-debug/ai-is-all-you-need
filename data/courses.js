@@ -79,7 +79,7 @@
         { id: 'm13', no: 13, title: 'Skills·커넥터로 일 맡기기', minutes: 45, deep: ['concepts', 'schedule', 'cases', 'visual'],
           gist: '반복하는 일은 Skill로, 다른 서비스는 연결해서 읽기부터 시작하세요.', optional: true,
           summary: '회의록 Skill, 드라이브·슬랙 연결, Claude Design 발표 자료를 실습합니다.',
-          topics: ['무엇을 언제 쓰나', '회의록 Skill 만들기', '드라이브 문서 요약', '슬랙 연동', 'Claude Design 발표 자료', '예약 작업'] }
+          topics: ['무엇을 언제 쓰나', '회의록 Skill 만들기', '드라이브 문서 요약', '커넥터와 MCP', '슬랙 연동', 'Claude Design 발표 자료', '예약 작업'] }
       ]
     }
   ];
